@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Festivals en France — NVO987</title>
-  <meta name="description" content="Découvrez les festivals culturels en France : musique, théâtre, cinéma, arts et traditions.">
+  <meta name="description" content="Répertoire culturel des festivals en France : musique, théâtre, cinéma, danse, arts vivants et traditions régionales.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://festivals.nvo987.eu/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,12 +14,12 @@
 </head>
 <body>
 
-  <div class="top-banner" role="region" aria-label="À la une">
+  <div class="top-banner" role="region" aria-label="Sélection culturelle">
     <div class="container banner-inner">
-      <span id="bannerStatus" class="banner-text">
-        Sélection de festivals en France · Mis à jour régulièrement
-      </span>
-      <a href="#festivals" class="banner-link">Explorer &rarr;</a>
+      <p class="banner-text">
+        Répertoire culturel des festivals en France — des scènes locales aux grands rendez-vous artistiques.
+      </p>
+      <a href="#catalogue" class="banner-link">Découvrir la sélection &rarr;</a>
     </div>
   </div>
 
@@ -27,32 +27,46 @@
     <div class="container header-inner">
       <a class="brand" href="https://festivals.nvo987.eu/">NVO987.eu</a>
       <nav class="main-nav" aria-label="Navigation principale">
-        <a href="#festivals">Festivals</a>
-        <a href="#about">À propos</a>
-        <a href="#contact">Portail</a>
+        <a href="#catalogue">Festivals</a>
+        <a href="#themes">Disciplines</a>
+        <a href="#apropos">À propos</a>
+        <a href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">Portail</a>
       </nav>
     </div>
   </header>
 
   <section class="hero">
-    <div class="container hero-content">
-      <p class="hero-eyebrow anim-fade-up" style="--delay: 0ms;">Agenda culturel · France</p>
-      <h1 class="anim-fade-up" style="--delay: 80ms;">Festivals en France</h1>
-      <div class="hero-rule anim-fade-up" style="--delay: 160ms;" aria-hidden="true"></div>
-      <p class="hero-lead anim-fade-up" style="--delay: 220ms;">
-        Musique, théâtre, danse, cinéma et arts vivants à travers les régions et départements de France.
-      </p>
+    <div class="container hero-grid">
+      <div class="hero-main">
+        <p class="hero-eyebrow">Répertoire culturel · France</p>
+        <h1>Festivals en France</h1>
+        <div class="hero-rule" aria-hidden="true"></div>
+        <p class="hero-lead">
+          Un guide clair et structuré pour explorer les festivals de musique, théâtre, danse, cinéma, cirque et arts pluridisciplinaires à travers les territoires français.
+        </p>
+      </div>
+
+      <aside class="hero-panel" aria-label="Repères de navigation">
+        <p class="panel-label">Parcourir par univers</p>
+        <ul class="panel-list">
+          <li><strong>Musiques &amp; scènes</strong><span>Concerts, jazz, musiques actuelles et créations</span></li>
+          <li><strong>Arts de la scène</strong><span>Théâtre, danse contemporaine, cirque et rue</span></li>
+          <li><strong>Image &amp; patrimoine</strong><span>Cinéma, arts visuels, littérature et récits</span></li>
+        </ul>
+      </aside>
     </div>
   </section>
 
   <main class="container">
 
-    <section id="festivals" class="catalog-section">
-      <div class="section-head">
-        <h2>Festivals</h2>
-        <p class="section-subtitle">
-          Recherchez par nom, discipline, ville, département (ex. <code>75</code>, <code>64</code>), région ou période.
-        </p>
+    <section id="catalogue" class="catalog-section">
+      <div class="section-header">
+        <div>
+          <h2>Catalogue des festivals</h2>
+          <p class="section-subtitle">
+            Filtrez par mot-clé, commune, département, région, période ou discipline artistique.
+          </p>
+        </div>
       </div>
 
       <div class="controls-bar">
@@ -61,7 +75,7 @@
             type="search"
             id="searchInput"
             class="control-input"
-            placeholder="Rechercher un festival, une ville, un style..."
+            placeholder="Rechercher un festival, une ville, un département, une période..."
             aria-label="Rechercher un festival"
             autocomplete="off"
           >
@@ -73,38 +87,49 @@
         <select id="disciplineSelect" class="control-select" aria-label="Filtrer par discipline">
           <option value="">Toutes les disciplines</option>
         </select>
-
-        <select id="limitSelect" class="control-select" aria-label="Nombre de résultats affichés">
-          <option value="12">12 affichés</option>
-          <option value="24" selected>24 affichés</option>
-          <option value="48">48 affichés</option>
-          <option value="all">Tout afficher</option>
-        </select>
       </div>
 
-      <div class="status-bar" role="status" aria-live="polite">
-        <span class="status-dot" id="statusDot" aria-hidden="true"></span>
-        <span id="statusText">Chargement des festivals...</span>
-      </div>
+      <div id="quickChips" class="quick-chips" role="group" aria-label="Filtres rapides par discipline"></div>
 
       <div id="festivalsGrid" class="cards-grid"></div>
+
+      <div class="load-more-wrap">
+        <button type="button" id="loadMoreBtn" class="load-more-btn">
+          Afficher plus de festivals
+        </button>
+      </div>
     </section>
 
-    <section id="about" class="info-section">
-      <h2>À propos</h2>
-      <p>
-        <strong>Festivals en France</strong> réunit des rendez-vous culturels actifs à travers l’Hexagone et l’Outre-mer afin de faciliter la découverte de nouveaux événements près de chez vous ou lors de vos déplacements.
+    <section id="themes" class="editorial-band">
+      <h2>Une diversité artistique sur tout le territoire</h2>
+      <p class="editorial-intro">
+        Des festivals urbains aux rencontres en milieu rural ou littoral, chaque événement reflète la vitalité des équipes artistiques, des lieux culturels et des publics locaux.
       </p>
+
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <h3>Proximité territoriale</h3>
+          <p>Retrouvez facilement les festivals organisés dans votre région ou lors d’un séjour dans un autre département français.</p>
+        </article>
+        <article class="pillar-card">
+          <h3>Écritures &amp; disciplines</h3>
+          <p>Passez d’un festival de musique ou de théâtre à une programmation de cinéma, de danse ou d’arts pluridisciplinaires.</p>
+        </article>
+        <article class="pillar-card">
+          <h3>Accès direct aux organisateurs</h3>
+          <p>Chaque fiche renvoie vers le site officiel du festival afin de consulter la programmation détaillée, les dates et la billetterie.</p>
+        </article>
+      </div>
     </section>
 
-    <section id="contact" class="info-section">
-      <h2>Écosystème NVO987</h2>
-      <p>
-        Retrouvez l’ensemble des espaces et projets publiés par NVO987 sur le portail principal.
-      </p>
-      <p>
-        <a class="text-link" href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">Visiter nvo987.fr &rarr;</a>
-      </p>
+    <section id="apropos" class="about-section">
+      <div class="about-card">
+        <h2>À propos de ce répertoire</h2>
+        <p>
+          <strong>Festivals en France</strong> est édité par <strong>NVO987</strong> avec l’ambition de proposer un catalogue lisible, rapide et soigné, centré sur la découverte culturelle plutôt que sur l’encombrement visuel.
+        </p>
+        <a class="text-link" href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">Découvrir le portail NVO987 &rarr;</a>
+      </div>
     </section>
 
   </main>
@@ -112,49 +137,53 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-col">
+        <div class="footer-col footer-col-brand">
           <p class="footer-brand">NVO987.eu</p>
           <p class="footer-copy">
-            Sélection claire et accessible des festivals en France, pensée pour une lecture agréable sur ordinateur, tablette et mobile.
+            Plateforme éditoriale dédiée à la découverte des festivals culturels en France, conçue pour une consultation fluide sur ordinateur, tablette et smartphone.
           </p>
         </div>
 
         <div class="footer-col">
           <h3 class="footer-heading">Navigation</h3>
           <ul class="footer-links">
-            <li><a href="#festivals">Liste des festivals</a></li>
-            <li><a href="#about">À propos</a></li>
-            <li><a href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">Portail nvo987.fr</a></li>
+            <li><a href="#catalogue">Catalogue des festivals</a></li>
+            <li><a href="#themes">Disciplines &amp; territoires</a></li>
+            <li><a href="#apropos">À propos</a></li>
+            <li><a href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">Portail principal NVO987</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h3 class="footer-heading">Découvrir</h3>
-          <p class="footer-copy">
-            Filtrez par discipline artistique ou saisissez un département, une région ou une période pour affiner votre recherche.
-          </p>
+          <h3 class="footer-heading">Exploration</h3>
+          <ul class="footer-links">
+            <li><a href="#catalogue" data-preset="musique">Festivals de musique</a></li>
+            <li><a href="#catalogue" data-preset="theatre">Théâtre &amp; arts de la scène</a></li>
+            <li><a href="#catalogue" data-preset="cinema">Cinéma &amp; image</a></li>
+            <li><a href="#catalogue" data-preset="danse">Danse &amp; mouvement</a></li>
+          </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p id="footerMeta">NVO987 — Festivals en France</p>
+        <p>NVO987 — Festivals en France</p>
       </div>
     </div>
   </footer>
 
   <script>
     (function () {
+      const PAGE_SIZE = 12;
+
       const searchInput = document.getElementById("searchInput");
       const clearSearchBtn = document.getElementById("clearSearchBtn");
       const disciplineSelect = document.getElementById("disciplineSelect");
-      const limitSelect = document.getElementById("limitSelect");
-      const statusDot = document.getElementById("statusDot");
-      const statusText = document.getElementById("statusText");
-      const bannerStatus = document.getElementById("bannerStatus");
-      const footerMeta = document.getElementById("footerMeta");
+      const quickChips = document.getElementById("quickChips");
       const grid = document.getElementById("festivalsGrid");
+      const loadMoreBtn = document.getElementById("loadMoreBtn");
 
       let allFestivals = [];
+      let visibleCount = PAGE_SIZE;
       let debounceTimer = null;
 
       function normalize(str) {
@@ -167,103 +196,14 @@
           .trim();
       }
 
-      function formatUpdatedDate(isoStr) {
-        if (!isoStr) return null;
-        const parsed = new Date(isoStr);
-        if (Number.isNaN(parsed.getTime())) return null;
-        return parsed.toLocaleDateString("fr-FR", {
-          year: "numeric",
-          month: "long",
-          day: "numeric"
-        });
-      }
-
-      function populateDisciplines(records) {
-        const set = new Set();
-        records.forEach((item) => {
-          if (item.discipline && String(item.discipline).trim()) {
-            set.add(String(item.discipline).trim());
-          }
-        });
-
-        disciplineSelect.innerHTML = '<option value="">Toutes les disciplines</option>';
-        Array.from(set)
-          .sort((a, b) => a.localeCompare(b, "fr"))
-          .forEach((disc) => {
-            const opt = document.createElement("option");
-            opt.value = disc;
-            opt.textContent = disc;
-            disciplineSelect.appendChild(opt);
-          });
-      }
-
-      function createCard(item, index) {
-        const card = document.createElement("article");
-        card.className = "festival-card anim-card";
-        card.style.setProperty("--card-delay", `${Math.min(index, 16) * 28}ms`);
-
-        if (item.discipline) {
-          const badge = document.createElement("span");
-          badge.className = "card-badge";
-          badge.textContent = item.discipline;
-          card.appendChild(badge);
-        }
-
-        const title = document.createElement("h3");
-        title.className = "card-title";
-        title.textContent = item.title || "Festival sans titre";
-        card.appendChild(title);
-
-        const meta = document.createElement("div");
-        meta.className = "card-meta";
-
-        const locationParts = [
-          item.address_city,
-          item.department,
-          item.region
-        ].filter((v) => v && String(v).trim());
-
-        if (locationParts.length) {
-          const loc = document.createElement("p");
-          loc.textContent = locationParts.join(" · ");
-          meta.appendChild(loc);
-        }
-
-        if (item.period && String(item.period).trim()) {
-          const per = document.createElement("p");
-          per.className = "card-period";
-          per.textContent = String(item.period).trim();
-          meta.appendChild(per);
-        }
-
-        card.appendChild(meta);
-
-        if (item.url && String(item.url).trim()) {
-          const link = document.createElement("a");
-          link.className = "card-link";
-          link.href = String(item.url).trim();
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.innerHTML = '<span>Site officiel</span><span class="arrow" aria-hidden="true">&rarr;</span>';
-          card.appendChild(link);
-        }
-
-        return card;
-      }
-
-      function render() {
-        const rawQuery = searchInput.value;
-        clearSearchBtn.style.display = rawQuery.trim() ? "flex" : "none";
-
-        const tokens = normalize(rawQuery).split(" ").filter(Boolean);
+      function getFilteredList() {
+        const tokens = normalize(searchInput.value).split(" ").filter(Boolean);
         const selectedDiscipline = disciplineSelect.value;
-        const limitVal = limitSelect.value;
 
-        const filtered = allFestivals.filter((item) => {
+        return allFestivals.filter((item) => {
           if (selectedDiscipline && item.discipline !== selectedDiscipline) {
             return false;
           }
-
           if (!tokens.length) return true;
 
           const haystack = normalize([
@@ -277,31 +217,151 @@
 
           return tokens.every((token) => haystack.includes(token));
         });
+      }
 
-        const displayed = limitVal === "all"
-          ? filtered
-          : filtered.slice(0, parseInt(limitVal, 10));
+      function populateDisciplines(records) {
+        const counts = new Map();
+        records.forEach((item) => {
+          const d = item.discipline && String(item.discipline).trim();
+          if (d) {
+            counts.set(d, (counts.get(d) || 0) + 1);
+          }
+        });
+
+        const sorted = Array.from(counts.entries())
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr"));
+
+        disciplineSelect.innerHTML = '<option value="">Toutes les disciplines</option>';
+        sorted.forEach(([disc]) => {
+          const opt = document.createElement("option");
+          opt.value = disc;
+          opt.textContent = disc;
+          disciplineSelect.appendChild(opt);
+        });
+
+        quickChips.innerHTML = "";
+        const allChip = document.createElement("button");
+        allChip.type = "button";
+        allChip.className = "chip-btn is-active";
+        allChip.textContent = "Tous";
+        allChip.dataset.value = "";
+        quickChips.appendChild(allChip);
+
+        sorted.slice(0, 7).forEach(([disc]) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip-btn";
+          chip.textContent = disc;
+          chip.dataset.value = disc;
+          quickChips.appendChild(chip);
+        });
+      }
+
+      function syncChipActiveState() {
+        const current = disciplineSelect.value;
+        quickChips.querySelectorAll(".chip-btn").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.dataset.value === current);
+        });
+      }
+
+      function createCard(item) {
+        const card = document.createElement("article");
+        card.className = "festival-card";
+
+        const topRow = document.createElement("div");
+        topRow.className = "card-top";
+
+        if (item.discipline) {
+          const badge = document.createElement("span");
+          badge.className = "card-badge";
+          badge.textContent = item.discipline;
+          topRow.appendChild(badge);
+        }
+
+        if (item.period && String(item.period).trim()) {
+          const periodTag = document.createElement("span");
+          periodTag.className = "card-period-pill";
+          periodTag.textContent = String(item.period).trim();
+          topRow.appendChild(periodTag);
+        }
+
+        if (topRow.childNodes.length) {
+          card.appendChild(topRow);
+        }
+
+        const title = document.createElement("h3");
+        title.className = "card-title";
+        title.textContent = item.title || "Festival";
+        card.appendChild(title);
+
+        const locationParts = [
+          item.address_city,
+          item.department,
+          item.region
+        ].filter((v) => v && String(v).trim());
+
+        if (locationParts.length) {
+          const loc = document.createElement("p");
+          loc.className = "card-location";
+          loc.textContent = locationParts.join(" · ");
+          card.appendChild(loc);
+        }
+
+        if (item.url && String(item.url).trim()) {
+          const footer = document.createElement("div");
+          footer.className = "card-footer";
+
+          const link = document.createElement("a");
+          link.className = "card-link";
+          link.href = String(item.url).trim();
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.innerHTML = '<span>Site officiel</span><span aria-hidden="true">&rarr;</span>';
+          footer.appendChild(link);
+
+          card.appendChild(footer);
+        }
+
+        return card;
+      }
+
+      function render(resetCount) {
+        if (resetCount) {
+          visibleCount = PAGE_SIZE;
+        }
+
+        clearSearchBtn.style.display = searchInput.value.trim() ? "flex" : "none";
+        syncChipActiveState();
+
+        const filtered = getFilteredList();
+        const displayed = filtered.slice(0, visibleCount);
 
         grid.innerHTML = "";
 
         if (!displayed.length) {
           const empty = document.createElement("div");
-          empty.className = "empty-state anim-card";
-          empty.textContent = "Aucun festival ne correspond à votre recherche.";
+          empty.className = "empty-state";
+          empty.textContent = "Aucun festival trouvé pour ces critères.";
           grid.appendChild(empty);
-        } else {
-          const fragment = document.createDocumentFragment();
-          displayed.forEach((item, idx) => fragment.appendChild(createCard(item, idx)));
-          grid.appendChild(fragment);
+          loadMoreBtn.style.display = "none";
+          return;
         }
 
-        statusText.textContent =
-          `${displayed.length} affiché(s) sur ${filtered.length} festival(s) disponible(s).`;
+        const fragment = document.createDocumentFragment();
+        displayed.forEach((item) => fragment.appendChild(createCard(item)));
+        grid.appendChild(fragment);
+
+        if (filtered.length > visibleCount) {
+          loadMoreBtn.style.display = "inline-flex";
+          loadMoreBtn.textContent = "Afficher plus de festivals";
+        } else {
+          loadMoreBtn.style.display = "none";
+        }
       }
 
-      function scheduleRender() {
+      function scheduleFilter() {
         clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(render, 80);
+        debounceTimer = setTimeout(() => render(true), 80);
       }
 
       fetch("festivals.json", { cache: "no-store" })
@@ -312,36 +372,43 @@
         .then((data) => {
           allFestivals = Array.isArray(data.records) ? data.records : [];
           populateDisciplines(allFestivals);
-
-          const formattedDate = formatUpdatedDate(data.updated_at);
-          if (formattedDate && bannerStatus) {
-            bannerStatus.textContent =
-              `${allFestivals.length} festivals en France · Mis à jour le ${formattedDate}`;
-          }
-          if (formattedDate && footerMeta) {
-            footerMeta.textContent =
-              `NVO987 · ${allFestivals.length} festivals · Mis à jour le ${formattedDate}`;
-          }
-
-          if (statusDot) {
-            statusDot.style.backgroundColor = "#16a34a";
-            statusDot.classList.add("is-live");
-          }
-          render();
+          render(true);
         })
         .catch(() => {
-          if (statusDot) statusDot.style.backgroundColor = "#dc2626";
-          statusText.textContent = "Liste temporairement indisponible.";
+          grid.innerHTML = '<div class="empty-state">La sélection des festivals est momentanément indisponible.</div>';
+          loadMoreBtn.style.display = "none";
         });
 
-      searchInput.addEventListener("input", scheduleRender);
+      searchInput.addEventListener("input", scheduleFilter);
+
       clearSearchBtn.addEventListener("click", () => {
         searchInput.value = "";
-        render();
+        render(true);
         searchInput.focus();
       });
-      disciplineSelect.addEventListener("change", render);
-      limitSelect.addEventListener("change", render);
+
+      disciplineSelect.addEventListener("change", () => render(true));
+
+      quickChips.addEventListener("click", (e) => {
+        const btn = e.target.closest(".chip-btn");
+        if (!btn) return;
+        disciplineSelect.value = btn.dataset.value || "";
+        render(true);
+      });
+
+      loadMoreBtn.addEventListener("click", () => {
+        visibleCount += PAGE_SIZE;
+        render(false);
+      });
+
+      document.querySelectorAll("[data-preset]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const preset = el.getAttribute("data-preset") || "";
+          searchInput.value = preset;
+          disciplineSelect.value = "";
+          render(true);
+        });
+      });
     })();
   </script>
 </body>
