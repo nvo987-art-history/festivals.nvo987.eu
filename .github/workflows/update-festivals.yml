@@ -23,10 +23,33 @@ jobs:
           import csv
           import io
           import json
+          import unicodedata
           import urllib.request
           from datetime import datetime, timezone
 
-          # Hivatalos data.gouv.fr adatkészlet metaadat API (Panorama des festivals)
+          def norm_key(k):
+              if not k:
+                  return ""
+              k = unicodedata.normalize("NFD", str(k))
+              k = "".join(ch for ch in k if unicodedata.category(ch) != "Mn")
+              return k.lower().strip().replace(" ", "_")
+
+          def find_value(norm_row, candidates):
+              for cand in candidates:
+                  if cand in norm_row and norm_row[cand]:
+                      val = str(norm_row[cand]).strip()
+                      if val:
+                          return val
+              for key, val in norm_row.items():
+                  if not val:
+                      continue
+                  for cand in candidates:
+                      if cand in key:
+                          sval = str(val).strip()
+                          if sval:
+                              return sval
+              return None
+
           DATASET_API = "https://www.data.gouv.fr/api/1/datasets/panorama-des-festivals/"
 
           req = urllib.request.Request(
@@ -64,60 +87,65 @@ jobs:
               raw_bytes = resp.read()
 
           text = raw_bytes.decode("utf-8-sig", errors="replace")
-
-          # Elválasztó karakter automatikus felismerése (; vagy ,)
-          first_line = text.splitlines()[0] if text else ""
+          lines = [ln for ln in text.splitlines() if ln.strip()]
+          first_line = lines[0] if lines else ""
           delimiter = ";" if first_line.count(";") >= first_line.count(",") else ","
+          print(f"Detected delimiter: {delimiter!r}")
 
           reader = csv.DictReader(io.StringIO(text), delimiter=delimiter)
+          print("CSV headers:", reader.fieldnames)
 
           all_records = []
           for row in reader:
-              title = (
-                  row.get("Nom du festival")
-                  or row.get("nom_du_festival")
-                  or ""
-              ).strip()
+              norm_row = {norm_key(k): v for k, v in row.items() if k is not None}
+
+              title = find_value(norm_row, [
+                  "nom_du_festival",
+                  "titre",
+                  "nom"
+              ])
               if not title:
                   continue
 
-              site_url = (
-                  row.get("Site internet du festival")
-                  or row.get("site_internet_du_festival")
-                  or ""
-              ).strip()
+              site_url = find_value(norm_row, [
+                  "site_internet_du_festival",
+                  "site_web",
+                  "url"
+              ]) or ""
+              site_url = site_url.strip()
               if site_url and not site_url.startswith(("http://", "https://")):
                   site_url = "https://" + site_url
 
               all_records.append({
                   "title": title,
-                  "discipline": (
-                      row.get("Discipline dominante")
-                      or row.get("discipline_dominante")
-                      or None
-                  ),
-                  "period": (
-                      row.get("Période principale de déroulement du festival")
-                      or row.get("periode_principale_de_deroulement_du_festival")
-                      or None
-                  ),
-                  "address_city": (
-                      row.get("Commune principale de déroulement")
-                      or row.get("commune_principale_de_deroulement")
-                      or None
-                  ),
-                  "department": (
-                      row.get("Département principal de déroulement")
-                      or row.get("departement_principal_de_deroulement")
-                      or None
-                  ),
-                  "region": (
-                      row.get("Région principale de déroulement")
-                      or row.get("region_principale_de_deroulement")
-                      or None
-                  ),
+                  "discipline": find_value(norm_row, [
+                      "discipline_dominante",
+                      "discipline",
+                      "domaine"
+                  ]),
+                  "period": find_value(norm_row, [
+                      "periode_principale_de_deroulement_du_festival",
+                      "periode_principale",
+                      "periode"
+                  ]),
+                  "address_city": find_value(norm_row, [
+                      "commune_principale_de_deroulement",
+                      "commune",
+                      "ville"
+                  ]),
+                  "department": find_value(norm_row, [
+                      "departement_principal_de_deroulement",
+                      "departement"
+                  ]),
+                  "region": find_value(norm_row, [
+                      "region_principale_de_deroulement",
+                      "region"
+                  ]),
                   "url": site_url or None
               })
+
+          if not all_records:
+              raise RuntimeError("0 rekord lett feldolgozva — ellenőrizni kell a CSV oszlopneveket.")
 
           output = {
               "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
