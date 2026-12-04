@@ -1,4 +1,4 @@
-name: Update Festivals JSON (Ministère de la Culture)
+name: Update Festivals JSON (Ministère de la Culture) 
 
 on:
   schedule:
