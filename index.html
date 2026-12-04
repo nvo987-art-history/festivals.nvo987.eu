@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Festivals en France — NVO987</title>
+  <meta name="description" content="Répertoire culturel indépendant des festivals en France fondé sur les données ouvertes officielles du Ministère de la Culture, sans cookies ni suivi publicitaire.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://festivals.nvo987.eu/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://festivals.nvo987.eu/">NVO987.eu</a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#festivals">Festivals</a>
+        <a href="#sources">Sources</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Festivals en France</h1>
+      <div class="hero-rule" aria-hidden="true"></div>
+      <p class="hero-lead">
+        Panorama culturel indépendant des festivals en France, mis à jour automatiquement à partir des données ouvertes officielles du Ministère de la Culture.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section id="festivals" class="catalog-section">
+      <h2>Festivals recensés</h2>
+      <p class="section-subtitle">
+        Données mises à jour automatiquement depuis la plateforme officielle du Ministère de la Culture (<em>Panorama des festivals</em>).
+      </p>
+
+      <div class="controls-bar">
+        <input
+          type="search"
+          id="searchInput"
+          class="control-input"
+          placeholder="Rechercher (ex: musique, théâtre, Avignon, Bretagne)..."
+          aria-label="Rechercher un festival"
+        >
+
+        <select id="disciplineSelect" class="control-select" aria-label="Filtrer par discipline">
+          <option value="">Toutes les disciplines</option>
+        </select>
+
+        <select id="limitSelect" class="control-select" aria-label="Nombre de résultats affichés">
+          <option value="20" selected>20 résultats</option>
+          <option value="50">50 résultats</option>
+          <option value="100">100 résultats</option>
+          <option value="all">Tout afficher</option>
+        </select>
+      </div>
+
+      <div class="status-bar" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText">Chargement des festivals...</span>
+      </div>
+
+      <div id="festivalsGrid" class="cards-grid"></div>
+    </section>
+
+    <section id="sources" class="info-section">
+      <h2>Sources &amp; Licence</h2>
+      <p>
+        Cette plateforme éditoriale indépendante est développée par l’association <strong>NVO987</strong> (<a href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">nvo987.fr</a>) dans le respect strict de la vie privée : aucun cookie, aucun traceur publicitaire et aucune collecte de données personnelles.
+      </p>
+      <ul class="info-list">
+        <li><strong>Jeu de données :</strong> Panorama des festivals — Ministère de la Culture (<code>data.culture.gouv.fr</code>)</li>
+        <li><strong>Licence :</strong> Licence Ouverte / Open Licence 2.0 (Etalab)</li>
+        <li><strong>Mise à jour :</strong> Synchronisation hebdomadaire automatisée via <code>festivals.json</code></li>
+      </ul>
+    </section>
+
+    <section id="contact" class="info-section">
+      <h2>Portail NVO987</h2>
+      <p>
+        Retrouvez l’ensemble de nos plateformes culturelles Open Data (Agenda Culturel, Carte Culturelle, UNESCO France, Peintres français, Littérature française) sur le portail principal.
+      </p>
+      <p>
+        <a class="text-link" href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">Accéder à nvo987.fr &rarr;</a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>NVO987 — Plateforme culturelle indépendante Open Data · Sans cookies ni suivi</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("searchInput");
+      const disciplineSelect = document.getElementById("disciplineSelect");
+      const limitSelect = document.getElementById("limitSelect");
+      const statusText = document.getElementById("statusText");
+      const grid = document.getElementById("festivalsGrid");
+
+      let allFestivals = [];
+
+      function normalize(str) {
+        return (str || "")
+          .toString()
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function populateDisciplines(records) {
+        const set = new Set();
+        records.forEach((item) => {
+          if (item.discipline && item.discipline.trim()) {
+            set.add(item.discipline.trim());
+          }
+        });
+        Array.from(set)
+          .sort((a, b) => a.localeCompare(b, "fr"))
+          .forEach((disc) => {
+            const opt = document.createElement("option");
+            opt.value = disc;
+            opt.textContent = disc;
+            disciplineSelect.appendChild(opt);
+          });
+      }
+
+      function createCard(item) {
+        const card = document.createElement("article");
+        card.className = "festival-card";
+
+        if (item.discipline) {
+          const badge = document.createElement("span");
+          badge.className = "card-badge";
+          badge.textContent = item.discipline;
+          card.appendChild(badge);
+        }
+
+        const title = document.createElement("h3");
+        title.className = "card-title";
+        title.textContent = item.title || "Festival sans titre";
+        card.appendChild(title);
+
+        const meta = document.createElement("div");
+        meta.className = "card-meta";
+
+        const locationParts = [item.address_city, item.department, item.region].filter(Boolean);
+        if (locationParts.length) {
+          const loc = document.createElement("p");
+          loc.textContent = locationParts.join(" · ");
+          meta.appendChild(loc);
+        }
+
+        if (item.period) {
+          const per = document.createElement("p");
+          per.className = "card-period";
+          per.textContent = item.period;
+          meta.appendChild(per);
+        }
+
+        card.appendChild(meta);
+
+        if (item.url) {
+          const link = document.createElement("a");
+          link.className = "card-link";
+          link.href = item.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Site officiel →";
+          card.appendChild(link);
+        }
+
+        return card;
+      }
+
+      function render() {
+        const query = normalize(searchInput.value.trim());
+        const selectedDiscipline = disciplineSelect.value;
+        const limitVal = limitSelect.value;
+
+        const filtered = allFestivals.filter((item) => {
+          if (selectedDiscipline && item.discipline !== selectedDiscipline) {
+            return false;
+          }
+          if (!query) return true;
+
+          const haystack = normalize([
+            item.title,
+            item.discipline,
+            item.period,
+            item.address_city,
+            item.department,
+            item.region
+          ].join(" "));
+
+          return haystack.includes(query);
+        });
+
+        const displayed = limitVal === "all"
+          ? filtered
+          : filtered.slice(0, parseInt(limitVal, 10));
+
+        grid.innerHTML = "";
+        const fragment = document.createDocumentFragment();
+        displayed.forEach((item) => fragment.appendChild(createCard(item)));
+        grid.appendChild(fragment);
+
+        statusText.textContent = `${displayed.length} festival(s) affiché(s) sur ${filtered.length}.`;
+      }
+
+      fetch("festivals.json", { cache: "no-store" })
+        .then((res) => {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then((data) => {
+          allFestivals = Array.isArray(data.records) ? data.records : [];
+          populateDisciplines(allFestivals);
+          render();
+        })
+        .catch(() => {
+          statusText.textContent = "Impossible de charger festivals.json pour le moment.";
+        });
+
+      searchInput.addEventListener("input", render);
+      disciplineSelect.addEventListener("change", render);
+      limitSelect.addEventListener("change", render);
+    })();
+  </script>
+</body>
+</html>
