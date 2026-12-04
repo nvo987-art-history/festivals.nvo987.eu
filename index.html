@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Festivals en France — NVO987</title>
-  <meta name="description" content="Répertoire culturel indépendant des festivals en France basé sur les données ouvertes publiques du Ministère de la Culture via data.gouv.fr, sans cookies ni suivi.">
+  <meta name="description" content="Découvrez les festivals culturels en France : musique, théâtre, cinéma, arts et traditions.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://festivals.nvo987.eu/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,15 +14,12 @@
 </head>
 <body>
 
-  <div class="top-banner" role="region" aria-label="Information sur la mise à jour et la confidentialité">
+  <div class="top-banner" role="region" aria-label="À la une">
     <div class="container banner-inner">
-      <div class="banner-left">
-        <span class="banner-pill">Open Data · Licence Ouverte 2.0</span>
-        <span id="bannerStatus" class="banner-text">
-          Sélection filtrée (sites actifs &amp; actualité 2026+) · Zéro cookie, zéro traceur.
-        </span>
-      </div>
-      <a href="#sources" class="banner-link">Transparence &amp; sources &rarr;</a>
+      <span id="bannerStatus" class="banner-text">
+        Sélection de festivals en France · Mis à jour régulièrement
+      </span>
+      <a href="#festivals" class="banner-link">Explorer &rarr;</a>
     </div>
   </div>
 
@@ -31,7 +28,7 @@
       <a class="brand" href="https://festivals.nvo987.eu/">NVO987.eu</a>
       <nav class="main-nav" aria-label="Navigation principale">
         <a href="#festivals">Festivals</a>
-        <a href="#sources">Sources</a>
+        <a href="#about">À propos</a>
         <a href="#contact">Portail</a>
       </nav>
     </div>
@@ -39,11 +36,11 @@
 
   <section class="hero">
     <div class="container hero-content">
-      <p class="hero-eyebrow anim-fade-up" style="--delay: 0ms;">Édition éditoriale indépendante · France</p>
+      <p class="hero-eyebrow anim-fade-up" style="--delay: 0ms;">Agenda culturel · France</p>
       <h1 class="anim-fade-up" style="--delay: 80ms;">Festivals en France</h1>
       <div class="hero-rule anim-fade-up" style="--delay: 160ms;" aria-hidden="true"></div>
       <p class="hero-lead anim-fade-up" style="--delay: 220ms;">
-        Panorama culturel des festivals en France nourri par les données publiques ouvertes (<em>Panorama des festivals</em>) via <code>data.gouv.fr</code>, vérifié et présenté sans publicité ni suivi.
+        Musique, théâtre, danse, cinéma et arts vivants à travers les régions et départements de France.
       </p>
     </div>
   </section>
@@ -52,9 +49,9 @@
 
     <section id="festivals" class="catalog-section">
       <div class="section-head">
-        <h2>Festivals recensés</h2>
+        <h2>Festivals</h2>
         <p class="section-subtitle">
-          Recherche instantanée par nom, discipline, commune, département (ex. <code>75</code>, <code>80</code>), région ou période.
+          Recherchez par nom, discipline, ville, département (ex. <code>75</code>, <code>64</code>), région ou période.
         </p>
       </div>
 
@@ -64,7 +61,7 @@
             type="search"
             id="searchInput"
             class="control-input"
-            placeholder="Rechercher (ex: musique, théâtre, 75, Bretagne, été)..."
+            placeholder="Rechercher un festival, une ville, un style..."
             aria-label="Rechercher un festival"
             autocomplete="off"
           >
@@ -78,40 +75,35 @@
         </select>
 
         <select id="limitSelect" class="control-select" aria-label="Nombre de résultats affichés">
-          <option value="20">20 résultats</option>
-          <option value="50">50 résultats</option>
-          <option value="100" selected>100 résultats</option>
+          <option value="12">12 affichés</option>
+          <option value="24" selected>24 affichés</option>
+          <option value="48">48 affichés</option>
           <option value="all">Tout afficher</option>
         </select>
       </div>
 
       <div class="status-bar" role="status" aria-live="polite">
         <span class="status-dot" id="statusDot" aria-hidden="true"></span>
-        <span id="statusText">Chargement de festivals.json...</span>
+        <span id="statusText">Chargement des festivals...</span>
       </div>
 
       <div id="festivalsGrid" class="cards-grid"></div>
     </section>
 
-    <section id="sources" class="info-section">
-      <h2>Sources &amp; Confidentialité</h2>
+    <section id="about" class="info-section">
+      <h2>À propos</h2>
       <p>
-        Cette plateforme indépendante est publiée par <strong>NVO987</strong> (<a href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">nvo987.fr</a>) selon une approche sobre et respectueuse de la vie privée : aucun cookie, aucun script tiers de tracking et aucune donnée personnelle collectée.
+        <strong>Festivals en France</strong> réunit des rendez-vous culturels actifs à travers l’Hexagone et l’Outre-mer afin de faciliter la découverte de nouveaux événements près de chez vous ou lors de vos déplacements.
       </p>
-      <ul class="info-list">
-        <li><strong>Jeu de données :</strong> Panorama des festivals — Ministère de la Culture (via <code>data.gouv.fr</code>)</li>
-        <li><strong>Licence ouverte :</strong> Licence Ouverte / Open Licence 2.0 (Etalab)</li>
-        <li><strong>Synchronisation :</strong> Mise à jour automatisée dans <code>festivals.json</code> avec contrôle des liens et filtrage temporel</li>
-      </ul>
     </section>
 
     <section id="contact" class="info-section">
       <h2>Écosystème NVO987</h2>
       <p>
-        Retrouvez l’ensemble des espaces culturels, cartographiques et patrimoniaux développés sous l’écosystème NVO987.
+        Retrouvez l’ensemble des espaces et projets publiés par NVO987 sur le portail principal.
       </p>
       <p>
-        <a class="text-link" href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">Accéder au portail nvo987.fr &rarr;</a>
+        <a class="text-link" href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">Visiter nvo987.fr &rarr;</a>
       </p>
     </section>
 
@@ -123,29 +115,29 @@
         <div class="footer-col">
           <p class="footer-brand">NVO987.eu</p>
           <p class="footer-copy">
-            Répertoire culturel ouvert consacré aux festivals en France. Conçu pour une lecture claire, rapide et sans nuisance publicitaire.
+            Sélection claire et accessible des festivals en France, pensée pour une lecture agréable sur ordinateur, tablette et mobile.
           </p>
         </div>
 
         <div class="footer-col">
           <h3 class="footer-heading">Navigation</h3>
           <ul class="footer-links">
-            <li><a href="#festivals">Catalogue des festivals</a></li>
-            <li><a href="#sources">Sources &amp; licence</a></li>
-            <li><a href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">Portail principal nvo987.fr</a></li>
+            <li><a href="#festivals">Liste des festivals</a></li>
+            <li><a href="#about">À propos</a></li>
+            <li><a href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">Portail nvo987.fr</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h3 class="footer-heading">Données &amp; Éthique</h3>
+          <h3 class="footer-heading">Découvrir</h3>
           <p class="footer-copy">
-            Source : Ministère de la Culture / <code>data.gouv.fr</code> (Licence Ouverte 2.0). Zéro cookie, zéro suivi comportemental.
+            Filtrez par discipline artistique ou saisissez un département, une région ou une période pour affiner votre recherche.
           </p>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p id="footerMeta">NVO987 — Données culturelles ouvertes · Sans cookies ni suivi</p>
+        <p id="footerMeta">NVO987 — Festivals en France</p>
       </div>
     </div>
   </footer>
@@ -208,7 +200,7 @@
       function createCard(item, index) {
         const card = document.createElement("article");
         card.className = "festival-card anim-card";
-        card.style.setProperty("--card-delay", `${Math.min(index, 18) * 28}ms`);
+        card.style.setProperty("--card-delay", `${Math.min(index, 16) * 28}ms`);
 
         if (item.discipline) {
           const badge = document.createElement("span");
@@ -304,7 +296,7 @@
         }
 
         statusText.textContent =
-          `${displayed.length} festival(s) affiché(s) sur ${filtered.length} (total vérifié : ${allFestivals.length}).`;
+          `${displayed.length} affiché(s) sur ${filtered.length} festival(s) disponible(s).`;
       }
 
       function scheduleRender() {
@@ -324,11 +316,11 @@
           const formattedDate = formatUpdatedDate(data.updated_at);
           if (formattedDate && bannerStatus) {
             bannerStatus.textContent =
-              `${allFestivals.length} festivals vérifiés · Mis à jour le ${formattedDate} · Zéro cookie, zéro traceur.`;
+              `${allFestivals.length} festivals en France · Mis à jour le ${formattedDate}`;
           }
           if (formattedDate && footerMeta) {
             footerMeta.textContent =
-              `NVO987 · ${allFestivals.length} festivals (MAJ : ${formattedDate}) · Licence Ouverte 2.0 · Sans cookies ni suivi`;
+              `NVO987 · ${allFestivals.length} festivals · Mis à jour le ${formattedDate}`;
           }
 
           if (statusDot) {
@@ -339,7 +331,7 @@
         })
         .catch(() => {
           if (statusDot) statusDot.style.backgroundColor = "#dc2626";
-          statusText.textContent = "Impossible de charger festivals.json pour le moment.";
+          statusText.textContent = "Liste temporairement indisponible.";
         });
 
       searchInput.addEventListener("input", scheduleRender);
