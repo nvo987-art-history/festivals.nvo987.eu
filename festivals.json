@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T22:32:09Z",
+  "updated_at": "2026-12-04T22:37:34Z",
   "source": "Ministère de la Culture — Panorama des festivals (data.gouv.fr, Licence Ouverte 2.0)",
   "records": [
     {
@@ -793,6 +793,15 @@
       "department": "35",
       "region": "Bretagne",
       "url": "https://www.laroutedurock.com"
+    },
+    {
+      "title": "Festival international de géographie",
+      "discipline": "Livre et littérature",
+      "period": null,
+      "address_city": "ST Die des Vosges",
+      "department": "88",
+      "region": "Grand Est",
+      "url": "http://www.fig.saint-die-des-vosges.fr/"
     },
     {
       "title": "AU BONHEUR DES MÔMES",
@@ -1830,15 +1839,6 @@
       "url": "http://www.domainedo.fr/spectacles/saperlipopette"
     },
     {
-      "title": "FESTIVAL LES MUSIQUES",
-      "discipline": "Musiques classiques",
-      "period": null,
-      "address_city": "MARSEILLE",
-      "department": "13",
-      "region": "Provence-Alpes-Côte d'Azur",
-      "url": "https://gmem.org/festivals/les-musiques"
-    },
-    {
       "title": "FESTIVAL D'ANJOU",
       "discipline": "Théâtre",
       "period": null,
@@ -2082,15 +2082,6 @@
       "url": "https://www.jazzentete.com"
     },
     {
-      "title": "INSOLENT COLLECTION AUTOMNE",
-      "discipline": "Musiques actuelles",
-      "period": null,
-      "address_city": "LORIENT",
-      "department": "56",
-      "region": "Bretagne",
-      "url": "https://www.festival-insolent.com"
-    },
-    {
       "title": "LES SONS D'AUTOMNE A QUESSOY",
       "discipline": "Musiques actuelles",
       "period": null,
@@ -2197,15 +2188,6 @@
       "department": "80",
       "region": "Hauts-de-France",
       "url": "https://www.ccr-abbaye-saint-riquier.fr"
-    },
-    {
-      "title": "CHARLIE JAZZ FESTIVAL",
-      "discipline": "Musiques actuelles",
-      "period": null,
-      "address_city": "VITROLLES",
-      "department": "13",
-      "region": "Provence-Alpes-Côte d'Azur",
-      "url": "http://charliejazzfestival.com"
     },
     {
       "title": "Feufliâzhe, festival de la musique alpine",
@@ -3963,15 +3945,6 @@
       "url": "https://www.musicalarue.com"
     },
     {
-      "title": "Festival D’Ambronay",
-      "discipline": "Musiques classiques",
-      "period": null,
-      "address_city": "AMBRONAY",
-      "department": "01",
-      "region": "Auvergne-Rhône-Alpes",
-      "url": "http://festival.ambronay.org"
-    },
-    {
       "title": "Ososphère",
       "discipline": "Transdisciplinaire",
       "period": null,
@@ -4258,15 +4231,6 @@
       "department": "17",
       "region": "Nouvelle-Aquitaine",
       "url": "https://www.agglo-royan.fr/"
-    },
-    {
-      "title": "FESTIVAL DE MARSEILLE",
-      "discipline": "Pluridisciplinaire Spectacle vivant",
-      "period": null,
-      "address_city": "MARSEILLE",
-      "department": "13",
-      "region": "Provence-Alpes-Côte d'Azur",
-      "url": "https://www.festivaldemarseille.com"
     },
     {
       "title": "GRAND UNISSON",
