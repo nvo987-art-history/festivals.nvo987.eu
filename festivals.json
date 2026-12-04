@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T22:17:18Z",
+  "updated_at": "2026-12-04T22:23:34Z",
   "source": "Ministère de la Culture — Panorama des festivals (data.gouv.fr, Licence Ouverte 2.0)",
   "records": [
     {
@@ -741,15 +741,6 @@
       "url": "http://www.festivaldonquijote.fr"
     },
     {
-      "title": "JAZZ CONILHAC CORBIERES",
-      "discipline": "Musiques actuelles",
-      "period": null,
-      "address_city": "CONILHAC",
-      "department": "11",
-      "region": "Occitanie",
-      "url": null
-    },
-    {
       "title": "Bonjour l'hiver",
       "discipline": "Cirque et Arts de la rue",
       "period": null,
@@ -1090,15 +1081,6 @@
       "department": "06",
       "region": "Provence-Alpes-Côte d'Azur",
       "url": "https://www.lefestivaldulivredenice.com"
-    },
-    {
-      "title": "Festival de Saint-Denis",
-      "discipline": "Musiques classiques",
-      "period": null,
-      "address_city": "ST DENIS",
-      "department": "93",
-      "region": "Île-de-France",
-      "url": null
     },
     {
       "title": "PRINTEMPS DE PEROUGES",
@@ -1695,33 +1677,6 @@
       "url": "https://www.africajarc.com"
     },
     {
-      "title": "Rencontres Internationales de Musique Médiévale du Thoronet",
-      "discipline": "Musiques classiques",
-      "period": null,
-      "address_city": "LE THORONET",
-      "department": "83",
-      "region": "Provence-Alpes-Côte d'Azur",
-      "url": null
-    },
-    {
-      "title": "FESTIVAL DES RANDONNEES MUSICALES DU FERRAND",
-      "discipline": "Musiques classiques",
-      "period": null,
-      "address_city": "CLAVANS EN HAUT OISANS",
-      "department": "38",
-      "region": "Auvergne-Rhône-Alpes",
-      "url": null
-    },
-    {
-      "title": "FESTIVAL DU CHANT DE MARIN",
-      "discipline": "Musiques actuelles",
-      "period": null,
-      "address_city": "PAIMPOL",
-      "department": "22",
-      "region": "Bretagne",
-      "url": null
-    },
-    {
       "title": "Biennale internationale des poètes…",
       "discipline": "Livre et littérature",
       "period": null,
@@ -2100,15 +2055,6 @@
       "url": "https://www.danses-darc.com"
     },
     {
-      "title": "Festival Chopin à Nohant",
-      "discipline": "Musiques classiques",
-      "period": null,
-      "address_city": "Nohant Vic",
-      "department": "36",
-      "region": "Centre-Val de Loire",
-      "url": null
-    },
-    {
       "title": "JAZZ AU CŒUR & GUITARE À L'ÂME",
       "discipline": "Musiques actuelles",
       "period": null,
@@ -2242,15 +2188,6 @@
       "department": "57",
       "region": "Grand Est",
       "url": "http://www.lelivreametz.com/"
-    },
-    {
-      "title": "Festival de la Chabriole",
-      "discipline": "Musiques actuelles",
-      "period": null,
-      "address_city": "ST Michel de Chabrillanoux",
-      "department": "07",
-      "region": "Auvergne-Rhône-Alpes",
-      "url": null
     },
     {
       "title": "MUSIQUES ÉPICÉES",
@@ -2658,15 +2595,6 @@
       "url": "https://www.jazzebre.com"
     },
     {
-      "title": "Festival Cirque et Cimes",
-      "discipline": "Cirque et Arts de la rue",
-      "period": null,
-      "address_city": "Lus La Croix Haute",
-      "department": "26",
-      "region": "Auvergne-Rhône-Alpes",
-      "url": null
-    },
-    {
       "title": "ÉCLATS DE VOIX (MAULÉON)",
       "discipline": "Musiques actuelles",
       "period": null,
@@ -2782,15 +2710,6 @@
       "department": "58",
       "region": "Bourgogne-Franche-Comté",
       "url": "http://www.nevers-a-vif.fr/"
-    },
-    {
-      "title": "ROCK N POCHE",
-      "discipline": "Musiques actuelles",
-      "period": null,
-      "address_city": "Habere Poche",
-      "department": "74",
-      "region": "Auvergne-Rhône-Alpes",
-      "url": null
     },
     {
       "title": "INSOLENT COLLECTION AUTOMNE",
@@ -3124,15 +3043,6 @@
       "department": "75",
       "region": "Île-de-France",
       "url": "https://www.faitsdhiver.com"
-    },
-    {
-      "title": "Festival Avec ou sans fils",
-      "discipline": "Divers Spectacle vivant",
-      "period": null,
-      "address_city": "VENDOME",
-      "department": "41",
-      "region": "Centre-Val de Loire",
-      "url": null
     },
     {
       "title": "Festival Présences",
@@ -4123,15 +4033,6 @@
       "department": "39",
       "region": "Bourgogne-Franche-Comté",
       "url": "https://www.ideklic.fr"
-    },
-    {
-      "title": "Big Reggae Festival",
-      "discipline": "Musiques actuelles",
-      "period": null,
-      "address_city": "JUAN LES PINS",
-      "department": "06",
-      "region": "Provence-Alpes-Côte d'Azur",
-      "url": null
     },
     {
       "title": "Ciné-rencontres de Prades",
@@ -5133,15 +5034,6 @@
       "url": "https://www.itinerances.org"
     },
     {
-      "title": "Les Giboulées de la Marionnette",
-      "discipline": "Divers Spectacle vivant",
-      "period": null,
-      "address_city": "STRASBOURG",
-      "department": "67",
-      "region": "Grand Est",
-      "url": null
-    },
-    {
       "title": "L'ECHANGEUR DE SONS",
       "discipline": "Musiques actuelles",
       "period": null,
@@ -5889,15 +5781,6 @@
       "url": "https://fr-fr.facebook.com/Festival-de-Gwoka-de-Sainte-Anne-291492637695533"
     },
     {
-      "title": "Les Envies Rhônements",
-      "discipline": "Pluridisciplinaire Spectacle vivant",
-      "period": null,
-      "address_city": "MARSEILLE",
-      "department": "13",
-      "region": "Provence-Alpes-Côte d'Azur",
-      "url": null
-    },
-    {
       "title": "Festival de Rue de Ramonville",
       "discipline": "Cirque et Arts de la rue",
       "period": null,
@@ -6006,15 +5889,6 @@
       "url": "https://www.printempsdeseptembre.com"
     },
     {
-      "title": "Biennale d'art contemporain de Rennes",
-      "discipline": "Arts plastiques et visuels",
-      "period": null,
-      "address_city": "RENNES",
-      "department": "35",
-      "region": "Bretagne",
-      "url": null
-    },
-    {
       "title": "RIDDIM COLLISION",
       "discipline": "Musiques actuelles",
       "period": null,
@@ -6042,15 +5916,6 @@
       "url": "https://www.cergysoit.fr"
     },
     {
-      "title": "Biennale internationale du design de Saint-Étienne",
-      "discipline": "Arts plastiques et visuels",
-      "period": null,
-      "address_city": "ST ETIENNE",
-      "department": "42",
-      "region": "Auvergne-Rhône-Alpes",
-      "url": null
-    },
-    {
       "title": "BD à Bastia - Rencontres de la bande dessinée & de l’illustration",
       "discipline": "Livre et littérature",
       "period": null,
@@ -6067,15 +5932,6 @@
       "department": "30",
       "region": "Occitanie",
       "url": "http://chartreuse.org/site/"
-    },
-    {
-      "title": "NICE JAZZ FESTIVAL",
-      "discipline": "Musiques actuelles",
-      "period": null,
-      "address_city": "NICE",
-      "department": "06",
-      "region": "Provence-Alpes-Côte d'Azur",
-      "url": null
     },
     {
       "title": "Festival de La Roque d'Anthéron",
@@ -6105,15 +5961,6 @@
       "url": "http://www.reggaesunska.com"
     },
     {
-      "title": "Festival Géo Condé Rencontres",
-      "discipline": "Divers Spectacle vivant",
-      "period": null,
-      "address_city": "NANCY",
-      "department": "54",
-      "region": "Grand Est",
-      "url": null
-    },
-    {
       "title": "Festival de l’Acharnière",
       "discipline": "Cinéma et audiovisuel",
       "period": null,
@@ -6121,15 +5968,6 @@
       "department": "59",
       "region": "Hauts-de-France",
       "url": "http://festival.lacharniere.free.fr/"
-    },
-    {
-      "title": "SAINT JAZZ SUR VIE",
-      "discipline": "Musiques actuelles",
-      "period": null,
-      "address_city": "ST GILLES CROIX DE VIE",
-      "department": "85",
-      "region": "Pays de la Loire",
-      "url": null
     },
     {
       "title": "31 NOTES D'ÉTÉ",
@@ -6510,24 +6348,6 @@
       "url": "https://www.artefact.org"
     },
     {
-      "title": "Festival de la Côte d'Opale",
-      "discipline": "Musiques actuelles",
-      "period": null,
-      "address_city": "BOULOGNE SUR MER",
-      "department": "62",
-      "region": "Hauts-de-France",
-      "url": null
-    },
-    {
-      "title": "LES VENDREDIS DE L'ETE A BRESSUIRE",
-      "discipline": "Musiques actuelles",
-      "period": null,
-      "address_city": "BRESSUIRE",
-      "department": "79",
-      "region": "Nouvelle-Aquitaine",
-      "url": null
-    },
-    {
       "title": "JAZZ EN RÉ",
       "discipline": "Musiques actuelles",
       "period": null,
@@ -6535,15 +6355,6 @@
       "department": "17",
       "region": "Nouvelle-Aquitaine",
       "url": "https://www.jazzenre.fr"
-    },
-    {
-      "title": "Août of jazz",
-      "discipline": "Musiques actuelles",
-      "period": null,
-      "address_city": "Capbreton",
-      "department": "40",
-      "region": "Nouvelle-Aquitaine",
-      "url": null
     },
     {
       "title": "Festival de Sablé",
@@ -6598,15 +6409,6 @@
       "department": "56",
       "region": "Bretagne",
       "url": "https://www.aupontdurock.com"
-    },
-    {
-      "title": "FESTIVAL DE MUSIQUE D'ERBALUNGA",
-      "discipline": "Musiques actuelles",
-      "period": null,
-      "address_city": "BRANDO",
-      "department": "20",
-      "region": "Corse",
-      "url": null
     },
     {
       "title": "MONTAGNE ET MUSIQUE",
@@ -6681,15 +6483,6 @@
       "url": "https://loreille-dauphine.com/"
     },
     {
-      "title": "SOIRS AU VILLAGE",
-      "discipline": "Musiques actuelles",
-      "period": null,
-      "address_city": "ST Calais",
-      "department": "72",
-      "region": "Pays de la Loire",
-      "url": null
-    },
-    {
       "title": "Festival d'astronomie de Fleurance",
       "discipline": "Domaines divers",
       "period": null,
@@ -6697,15 +6490,6 @@
       "department": "32",
       "region": "Occitanie",
       "url": "http://www.festival-astronomie.fr/"
-    },
-    {
-      "title": "FESTIVAL DE JAZZ DE VILLENEUVE LES BEZIERS",
-      "discipline": "Musiques actuelles",
-      "period": null,
-      "address_city": "VILLENEUVE LES BEZIERS",
-      "department": "34",
-      "region": "Occitanie",
-      "url": null
     },
     {
       "title": "QPN - Quinzaine Photographique Nantaise",
@@ -7239,15 +7023,6 @@
       "url": "http://www.rocknbeer.fr/"
     },
     {
-      "title": "FESTIVAL DE CONFOLENS",
-      "discipline": "Musiques actuelles",
-      "period": null,
-      "address_city": "Confolens",
-      "department": "16",
-      "region": "Nouvelle-Aquitaine",
-      "url": null
-    },
-    {
       "title": "Festival des littératures européennes de Cognac",
       "discipline": "Livre et littérature",
       "period": null,
@@ -7408,15 +7183,6 @@
       "department": "13",
       "region": "Provence-Alpes-Côte d'Azur",
       "url": "https://www.manifesta13.org/"
-    },
-    {
-      "title": "FESTIVAL ECLATS DE VOIX A AUCH",
-      "discipline": "Musiques actuelles",
-      "period": null,
-      "address_city": "AUCH",
-      "department": "32",
-      "region": "Occitanie",
-      "url": null
     },
     {
       "title": "DES VOIX, DES LIEUX... DES MONDES",
