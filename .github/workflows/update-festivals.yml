@@ -1,4 +1,4 @@
-name: Update Festivals JSON (Ministère de la Culture)
+name: Update Festivals JSON (data.gouv.fr)
 
 on:
   schedule:
@@ -17,117 +17,118 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download French festivals from data.culture.gouv.fr
+      - name: Download French festivals from data.gouv.fr
         run: |
           python3 <<'PY'
+          import csv
+          import io
           import json
-          import time
-          import gzip
-          import urllib.parse
           import urllib.request
-          import urllib.error
           from datetime import datetime, timezone
 
-          API_URL = (
-              "https://data.culture.gouv.fr/api/explore/v2.1/"
-              "catalog/datasets/panorama-des-festivals/records"
+          # Hivatalos data.gouv.fr adatkészlet metaadat API (Panorama des festivals)
+          DATASET_API = "https://www.data.gouv.fr/api/1/datasets/panorama-des-festivals/"
+
+          req = urllib.request.Request(
+              DATASET_API,
+              headers={
+                  "Accept": "application/json",
+                  "User-Agent": "NVO987-festivals-updater/1.0"
+              }
           )
 
-          LIMIT = 100
-          DELAY = 3
-          RETRY_DELAY = 15
-          MAX_RETRIES = 5
+          with urllib.request.urlopen(req, timeout=60) as resp:
+              meta = json.loads(resp.read().decode("utf-8"))
+
+          csv_url = None
+          for res in meta.get("resources", []):
+              fmt = (res.get("format") or "").lower()
+              url = res.get("url") or ""
+              if fmt == "csv" or url.lower().endswith(".csv"):
+                  csv_url = url
+                  break
+
+          if not csv_url:
+              raise RuntimeError("Nem található CSV erőforrás a data.gouv.fr adatkészletben.")
+
+          print(f"Downloading CSV from: {csv_url}")
+
+          csv_req = urllib.request.Request(
+              csv_url,
+              headers={
+                  "User-Agent": "NVO987-festivals-updater/1.0"
+              }
+          )
+
+          with urllib.request.urlopen(csv_req, timeout=120) as resp:
+              raw_bytes = resp.read()
+
+          text = raw_bytes.decode("utf-8-sig", errors="replace")
+
+          # Elválasztó karakter automatikus felismerése (; vagy ,)
+          first_line = text.splitlines()[0] if text else ""
+          delimiter = ";" if first_line.count(";") >= first_line.count(",") else ","
+
+          reader = csv.DictReader(io.StringIO(text), delimiter=delimiter)
 
           all_records = []
-          offset = 0
+          for row in reader:
+              title = (
+                  row.get("Nom du festival")
+                  or row.get("nom_du_festival")
+                  or ""
+              ).strip()
+              if not title:
+                  continue
 
-          while True:
-              params = {
-                  "limit": LIMIT,
-                  "offset": offset,
-                  "order_by": "nom_du_festival"
-              }
+              site_url = (
+                  row.get("Site internet du festival")
+                  or row.get("site_internet_du_festival")
+                  or ""
+              ).strip()
+              if site_url and not site_url.startswith(("http://", "https://")):
+                  site_url = "https://" + site_url
 
-              url = API_URL + "?" + urllib.parse.urlencode(params)
-              print(f"Downloading records offset={offset}, limit={LIMIT}")
-
-              for attempt in range(1, MAX_RETRIES + 1):
-                  try:
-                      request = urllib.request.Request(
-                          url,
-                          headers={
-                              "Accept": "application/json",
-                              "Accept-Encoding": "gzip",
-                              "User-Agent": "Mozilla/5.0 (compatible; NVO987OpenData/1.0; +https://nvo987.fr)"
-                          }
-                      )
-
-                      with urllib.request.urlopen(request, timeout=60) as response:
-                          raw = response.read()
-                          if raw[:2] == b"\x1f\x8b":
-                              raw = gzip.decompress(raw)
-
-                          text = raw.decode("utf-8", errors="replace").strip()
-                          if not text:
-                              raise ValueError("Empty response body from API")
-
-                          try:
-                              data = json.loads(text)
-                          except json.JSONDecodeError as exc:
-                              preview = text[:300].replace("\n", " ")
-                              raise ValueError(f"Non-JSON response (preview: {preview!r})") from exc
-
-                      break
-
-                  except (urllib.error.HTTPError, urllib.error.URLError, ValueError) as error:
-                      status = getattr(error, "code", None)
-                      print(f"Attempt {attempt}/{MAX_RETRIES} failed ({status or error}). Waiting {RETRY_DELAY}s...")
-                      if attempt == MAX_RETRIES:
-                          raise
-                      time.sleep(RETRY_DELAY)
-
-              records = data.get("results", [])
-
-              if not records:
-                  print("No more records.")
-                  break
-
-              for record in records:
-                  site_url = record.get("site_internet_du_festival") or ""
-                  site_url = site_url.strip()
-                  if site_url and not site_url.startswith(("http://", "https://")):
-                      site_url = "https://" + site_url
-
-                  all_records.append({
-                      "title": record.get("nom_du_festival"),
-                      "discipline": record.get("discipline_dominante"),
-                      "period": record.get("periode_principale_de_deroulement_du_festival"),
-                      "address_city": record.get("commune_principale_de_deroulement"),
-                      "department": record.get("departement_principal_de_deroulement"),
-                      "region": record.get("region_principale_de_deroulement"),
-                      "url": site_url or None
-                  })
-
-              print(f"Received {len(records)} records. Total: {len(all_records)}")
-
-              if len(records) < LIMIT:
-                  print("Last page reached.")
-                  break
-
-              offset += LIMIT
-              print(f"Waiting {DELAY} seconds before next request...")
-              time.sleep(DELAY)
+              all_records.append({
+                  "title": title,
+                  "discipline": (
+                      row.get("Discipline dominante")
+                      or row.get("discipline_dominante")
+                      or None
+                  ),
+                  "period": (
+                      row.get("Période principale de déroulement du festival")
+                      or row.get("periode_principale_de_deroulement_du_festival")
+                      or None
+                  ),
+                  "address_city": (
+                      row.get("Commune principale de déroulement")
+                      or row.get("commune_principale_de_deroulement")
+                      or None
+                  ),
+                  "department": (
+                      row.get("Département principal de déroulement")
+                      or row.get("departement_principal_de_deroulement")
+                      or None
+                  ),
+                  "region": (
+                      row.get("Région principale de déroulement")
+                      or row.get("region_principale_de_deroulement")
+                      or None
+                  ),
+                  "url": site_url or None
+              })
 
           output = {
               "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-              "source": "Ministère de la Culture — Panorama des festivals (Licence Ouverte 2.0)",
+              "source": "Ministère de la Culture — Panorama des festivals (data.gouv.fr, Licence Ouverte 2.0)",
               "records": all_records
           }
 
-          with open("festivals.json", "w", encoding="utf-8") as file:
-              json.dump(output, file, ensure_ascii=False, indent=2)
+          with open("festivals.json", "w", encoding="utf-8") as f:
+              json.dump(output, f, ensure_ascii=False, indent=2)
 
-          print(f"Finished. Total festivals downloaded: {len(all_records)}")
+          print(f"Finished. Total festivals saved: {len(all_records)}")
           PY
 
       - name: Validate JSON
@@ -139,8 +140,8 @@ jobs:
         run: |
           python3 <<'PY'
           import json
-          with open("festivals.json", encoding="utf-8") as file:
-              data = json.load(file)
+          with open("festivals.json", encoding="utf-8") as f:
+              data = json.load(f)
           print(f"Total records: {len(data.get('records', []))}")
           PY
 
@@ -154,6 +155,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Auto-update festivals.json"
+            git commit -m "Auto-update festivals.json from data.gouv.fr"
             git push
           fi
