@@ -4,15 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Festivals en France — NVO987</title>
-  <meta name="description" content="Répertoire culturel indépendant des festivals en France basé sur les données ouvertes du Ministère de la Culture via data.gouv.fr, sans cookies ni suivi.">
+  <meta name="description" content="Répertoire culturel indépendant des festivals en France basé sur les données ouvertes publiques du Ministère de la Culture via data.gouv.fr, sans cookies ni suivi.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://festivals.nvo987.eu/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <div class="top-banner" role="region" aria-label="Information sur la mise à jour et la confidentialité">
+    <div class="container banner-inner">
+      <div class="banner-left">
+        <span class="banner-pill">Open Data · Licence Ouverte 2.0</span>
+        <span id="bannerStatus" class="banner-text">
+          Sélection filtrée (sites actifs &amp; actualité 2026+) · Zéro cookie, zéro traceur.
+        </span>
+      </div>
+      <a href="#sources" class="banner-link">Transparence &amp; sources &rarr;</a>
+    </div>
+  </div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -20,17 +32,18 @@
       <nav class="main-nav" aria-label="Navigation principale">
         <a href="#festivals">Festivals</a>
         <a href="#sources">Sources</a>
-        <a href="#contact">Contact</a>
+        <a href="#contact">Portail</a>
       </nav>
     </div>
   </header>
 
   <section class="hero">
-    <div class="container">
-      <h1>Festivals en France</h1>
-      <div class="hero-rule" aria-hidden="true"></div>
-      <p class="hero-lead">
-        Catalogue culturel indépendant des festivals en France, mis à jour automatiquement à partir des données ouvertes publiques (<em>Panorama des festivals</em>) sans cookies ni publicité.
+    <div class="container hero-content">
+      <p class="hero-eyebrow anim-fade-up" style="--delay: 0ms;">Édition éditoriale indépendante · France</p>
+      <h1 class="anim-fade-up" style="--delay: 80ms;">Festivals en France</h1>
+      <div class="hero-rule anim-fade-up" style="--delay: 160ms;" aria-hidden="true"></div>
+      <p class="hero-lead anim-fade-up" style="--delay: 220ms;">
+        Panorama culturel des festivals en France nourri par les données publiques ouvertes (<em>Panorama des festivals</em>) via <code>data.gouv.fr</code>, vérifié et présenté sans publicité ni suivi.
       </p>
     </div>
   </section>
@@ -38,10 +51,12 @@
   <main class="container">
 
     <section id="festivals" class="catalog-section">
-      <h2>Festivals recensés</h2>
-      <p class="section-subtitle">
-        Recherche instantanée par nom, discipline, commune, département (ex. <code>75</code>, <code>80</code>), région ou période.
-      </p>
+      <div class="section-head">
+        <h2>Festivals recensés</h2>
+        <p class="section-subtitle">
+          Recherche instantanée par nom, discipline, commune, département (ex. <code>75</code>, <code>80</code>), région ou période.
+        </p>
+      </div>
 
       <div class="controls-bar">
         <div class="search-wrap">
@@ -79,24 +94,24 @@
     </section>
 
     <section id="sources" class="info-section">
-      <h2>Sources &amp; Licence</h2>
+      <h2>Sources &amp; Confidentialité</h2>
       <p>
-        Projet indépendant de l’association <strong>NVO987</strong> (<a href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">nvo987.fr</a>) : aucun cookie, aucun traceur et aucune collecte de données personnelles.
+        Cette plateforme indépendante est publiée par <strong>NVO987</strong> (<a href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">nvo987.fr</a>) selon une approche sobre et respectueuse de la vie privée : aucun cookie, aucun script tiers de tracking et aucune donnée personnelle collectée.
       </p>
       <ul class="info-list">
         <li><strong>Jeu de données :</strong> Panorama des festivals — Ministère de la Culture (via <code>data.gouv.fr</code>)</li>
-        <li><strong>Licence :</strong> Licence Ouverte / Open Licence 2.0</li>
-        <li><strong>Fichier de données :</strong> Synchronisation automatisée dans <code>festivals.json</code></li>
+        <li><strong>Licence ouverte :</strong> Licence Ouverte / Open Licence 2.0 (Etalab)</li>
+        <li><strong>Synchronisation :</strong> Mise à jour automatisée dans <code>festivals.json</code> avec contrôle des liens et filtrage temporel</li>
       </ul>
     </section>
 
     <section id="contact" class="info-section">
       <h2>Écosystème NVO987</h2>
       <p>
-        Découvrez l’ensemble des projets culturels et documentaires ouverts sur le portail principal.
+        Retrouvez l’ensemble des espaces culturels, cartographiques et patrimoniaux développés sous l’écosystème NVO987.
       </p>
       <p>
-        <a class="text-link" href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">Visiter nvo987.fr &rarr;</a>
+        <a class="text-link" href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">Accéder au portail nvo987.fr &rarr;</a>
       </p>
     </section>
 
@@ -104,7 +119,34 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>NVO987 — Données culturelles ouvertes · Sans cookies ni suivi</p>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <p class="footer-brand">NVO987.eu</p>
+          <p class="footer-copy">
+            Répertoire culturel ouvert consacré aux festivals en France. Conçu pour une lecture claire, rapide et sans nuisance publicitaire.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#festivals">Catalogue des festivals</a></li>
+            <li><a href="#sources">Sources &amp; licence</a></li>
+            <li><a href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">Portail principal nvo987.fr</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Données &amp; Éthique</h3>
+          <p class="footer-copy">
+            Source : Ministère de la Culture / <code>data.gouv.fr</code> (Licence Ouverte 2.0). Zéro cookie, zéro suivi comportemental.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p id="footerMeta">NVO987 — Données culturelles ouvertes · Sans cookies ni suivi</p>
+      </div>
     </div>
   </footer>
 
@@ -116,6 +158,8 @@
       const limitSelect = document.getElementById("limitSelect");
       const statusDot = document.getElementById("statusDot");
       const statusText = document.getElementById("statusText");
+      const bannerStatus = document.getElementById("bannerStatus");
+      const footerMeta = document.getElementById("footerMeta");
       const grid = document.getElementById("festivalsGrid");
 
       let allFestivals = [];
@@ -129,6 +173,17 @@
           .replace(/[\u0300-\u036f]/g, "")
           .replace(/\s+/g, " ")
           .trim();
+      }
+
+      function formatUpdatedDate(isoStr) {
+        if (!isoStr) return null;
+        const parsed = new Date(isoStr);
+        if (Number.isNaN(parsed.getTime())) return null;
+        return parsed.toLocaleDateString("fr-FR", {
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        });
       }
 
       function populateDisciplines(records) {
@@ -150,9 +205,10 @@
           });
       }
 
-      function createCard(item) {
+      function createCard(item, index) {
         const card = document.createElement("article");
-        card.className = "festival-card";
+        card.className = "festival-card anim-card";
+        card.style.setProperty("--card-delay", `${Math.min(index, 18) * 28}ms`);
 
         if (item.discipline) {
           const badge = document.createElement("span");
@@ -196,7 +252,7 @@
           link.href = String(item.url).trim();
           link.target = "_blank";
           link.rel = "noopener noreferrer";
-          link.textContent = "Site officiel →";
+          link.innerHTML = '<span>Site officiel</span><span class="arrow" aria-hidden="true">&rarr;</span>';
           card.appendChild(link);
         }
 
@@ -227,7 +283,6 @@
             item.region
           ].join(" "));
 
-          // Minden beírt szónak / kifejezésnek szerepelnie kell (sorrendtől függetlenül)
           return tokens.every((token) => haystack.includes(token));
         });
 
@@ -239,17 +294,17 @@
 
         if (!displayed.length) {
           const empty = document.createElement("div");
-          empty.className = "empty-state";
+          empty.className = "empty-state anim-card";
           empty.textContent = "Aucun festival ne correspond à votre recherche.";
           grid.appendChild(empty);
         } else {
           const fragment = document.createDocumentFragment();
-          displayed.forEach((item) => fragment.appendChild(createCard(item)));
+          displayed.forEach((item, idx) => fragment.appendChild(createCard(item, idx)));
           grid.appendChild(fragment);
         }
 
         statusText.textContent =
-          `${displayed.length} festival(s) affiché(s) sur ${filtered.length} (total : ${allFestivals.length}).`;
+          `${displayed.length} festival(s) affiché(s) sur ${filtered.length} (total vérifié : ${allFestivals.length}).`;
       }
 
       function scheduleRender() {
@@ -265,7 +320,21 @@
         .then((data) => {
           allFestivals = Array.isArray(data.records) ? data.records : [];
           populateDisciplines(allFestivals);
-          if (statusDot) statusDot.style.backgroundColor = "#16a34a";
+
+          const formattedDate = formatUpdatedDate(data.updated_at);
+          if (formattedDate && bannerStatus) {
+            bannerStatus.textContent =
+              `${allFestivals.length} festivals vérifiés · Mis à jour le ${formattedDate} · Zéro cookie, zéro traceur.`;
+          }
+          if (formattedDate && footerMeta) {
+            footerMeta.textContent =
+              `NVO987 · ${allFestivals.length} festivals (MAJ : ${formattedDate}) · Licence Ouverte 2.0 · Sans cookies ni suivi`;
+          }
+
+          if (statusDot) {
+            statusDot.style.backgroundColor = "#16a34a";
+            statusDot.classList.add("is-live");
+          }
           render();
         })
         .catch(() => {
