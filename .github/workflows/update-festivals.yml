@@ -23,9 +23,12 @@ jobs:
           import csv
           import io
           import json
+          import re
           import unicodedata
           import urllib.request
           from datetime import datetime, timezone
+
+          MIN_RELEVANT_YEAR = 2024
 
           def norm_key(k):
               if not k:
@@ -49,6 +52,15 @@ jobs:
                           if sval:
                               return sval
               return None
+
+          def extract_years(*texts):
+              years = set()
+              for txt in texts:
+                  if not txt:
+                      continue
+                  for match in re.findall(r"\b(20\d{2})\b", str(txt)):
+                      years.add(int(match))
+              return sorted(years)
 
           DATASET_API = "https://www.data.gouv.fr/api/1/datasets/panorama-des-festivals/"
 
@@ -90,12 +102,12 @@ jobs:
           lines = [ln for ln in text.splitlines() if ln.strip()]
           first_line = lines[0] if lines else ""
           delimiter = ";" if first_line.count(";") >= first_line.count(",") else ","
-          print(f"Detected delimiter: {delimiter!r}")
 
           reader = csv.DictReader(io.StringIO(text), delimiter=delimiter)
-          print("CSV headers:", reader.fieldnames)
 
           all_records = []
+          skipped_old = 0
+
           for row in reader:
               norm_row = {norm_key(k): v for k, v in row.items() if k is not None}
 
@@ -105,6 +117,42 @@ jobs:
                   "nom"
               ])
               if not title:
+                  continue
+
+              discipline = find_value(norm_row, [
+                  "discipline_dominante",
+                  "discipline",
+                  "domaine"
+              ])
+              period = find_value(norm_row, [
+                  "periode_principale_de_deroulement_du_festival",
+                  "periode_principale",
+                  "periode"
+              ])
+              city = find_value(norm_row, [
+                  "commune_principale_de_deroulement",
+                  "commune",
+                  "ville"
+              ])
+              department = find_value(norm_row, [
+                  "departement_principal_de_deroulement",
+                  "departement"
+              ])
+              region = find_value(norm_row, [
+                  "region_principale_de_deroulement",
+                  "region"
+              ])
+              date_info = find_value(norm_row, [
+                  "date_de_creation",
+                  "annee",
+                  "edition",
+                  "date"
+              ])
+
+              # Ha van évszám a rekordban, és a legfrissebb említett év régebbi, mint MIN_RELEVANT_YEAR, kihagyjuk
+              years = extract_years(title, period, date_info)
+              if years and max(years) < MIN_RELEVANT_YEAR:
+                  skipped_old += 1
                   continue
 
               site_url = find_value(norm_row, [
@@ -118,34 +166,16 @@ jobs:
 
               all_records.append({
                   "title": title,
-                  "discipline": find_value(norm_row, [
-                      "discipline_dominante",
-                      "discipline",
-                      "domaine"
-                  ]),
-                  "period": find_value(norm_row, [
-                      "periode_principale_de_deroulement_du_festival",
-                      "periode_principale",
-                      "periode"
-                  ]),
-                  "address_city": find_value(norm_row, [
-                      "commune_principale_de_deroulement",
-                      "commune",
-                      "ville"
-                  ]),
-                  "department": find_value(norm_row, [
-                      "departement_principal_de_deroulement",
-                      "departement"
-                  ]),
-                  "region": find_value(norm_row, [
-                      "region_principale_de_deroulement",
-                      "region"
-                  ]),
+                  "discipline": discipline,
+                  "period": period,
+                  "address_city": city,
+                  "department": department,
+                  "region": region,
                   "url": site_url or None
               })
 
           if not all_records:
-              raise RuntimeError("0 rekord lett feldolgozva — ellenőrizni kell a CSV oszlopneveket.")
+              raise RuntimeError("0 rekord maradt a szűrés után.")
 
           output = {
               "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -156,7 +186,7 @@ jobs:
           with open("festivals.json", "w", encoding="utf-8") as f:
               json.dump(output, f, ensure_ascii=False, indent=2)
 
-          print(f"Finished. Total festivals saved: {len(all_records)}")
+          print(f"Finished. Saved: {len(all_records)}, skipped older (<{MIN_RELEVANT_YEAR}): {skipped_old}")
           PY
 
       - name: Validate JSON
