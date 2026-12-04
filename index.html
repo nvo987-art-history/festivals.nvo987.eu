@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Festivals en France — NVO987</title>
-  <meta name="description" content="Répertoire culturel des festivals en France basé sur les données ouvertes publiques (Licence Ouverte 2.0), sans cookies ni suivi.">
+  <meta name="description" content="Répertoire culturel des festivals en France — Licence Ouverte 2.0, sans cookies ni suivi.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://festivals.nvo987.eu/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,14 +14,12 @@
 </head>
 <body>
 
-  <div class="showcase-banner" role="region" aria-label="Sélection culturelle">
-    <div class="banner-shimmer" aria-hidden="true"></div>
+  <div class="top-banner" role="region" aria-label="Sélection culturelle">
+    <div class="banner-glow" aria-hidden="true"></div>
     <div class="container banner-inner">
-      <div class="banner-content">
-        <span class="banner-badge">France · Culture</span>
-        <p class="banner-headline">Des festivals vivants sur tout le territoire — sélection active &amp; liens vérifiés</p>
-      </div>
-      <a href="#catalogue" class="banner-cta">Explorer le catalogue &rarr;</a>
+      <span class="banner-tag">NVO987</span>
+      <p class="banner-copy">Festivals en France · Sélection active &amp; liens vérifiés</p>
+      <a href="#catalogue" class="banner-action">Explorer &rarr;</a>
     </div>
   </div>
 
@@ -30,51 +28,40 @@
       <a class="brand" href="https://festivals.nvo987.eu/">NVO987.eu</a>
       <nav class="main-nav" aria-label="Navigation principale">
         <a href="#catalogue">Festivals</a>
-        <a href="#licence">Licence &amp; Sources</a>
+        <a href="#licence">Licence</a>
         <a href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">Portail</a>
       </nav>
     </div>
   </header>
 
   <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-main anim-rise" style="--delay: 40ms;">
-        <p class="hero-eyebrow">Édition culturelle · NVO987</p>
-        <h1>Festivals en France</h1>
-        <div class="hero-rule" aria-hidden="true"></div>
-        <p class="hero-lead">
-          Musique, théâtre, danse, cinéma et créations pluridisciplinaires : parcourez les rendez-vous culturels français à travers leurs disciplines, territoires et saisons.
-        </p>
-      </div>
-
-      <aside class="hero-spotlight anim-rise" style="--delay: 150ms;" aria-label="Repères éditoriaux">
-        <p class="spotlight-kicker">À l’affiche</p>
-        <h2 class="spotlight-title">Une cartographie vivante des scènes françaises</h2>
-        <p class="spotlight-text">
-          Chaque fiche réunit la discipline dominante, la localisation et l’accès direct vers le site officiel de l’événement.
-        </p>
-        <a href="#catalogue" class="spotlight-link">Lancer une recherche &rarr;</a>
-      </aside>
+    <div class="container">
+      <p class="hero-kicker anim-enter" style="--delay: 0ms;">Agenda culturel · France</p>
+      <h1 class="anim-enter" style="--delay: 70ms;">Festivals en France</h1>
+      <div class="hero-line anim-enter" style="--delay: 140ms;" aria-hidden="true"></div>
+      <p class="hero-lead anim-enter" style="--delay: 200ms;">
+        Musique, théâtre, danse, cinéma et créations pluridisciplinaires à travers les régions et départements de France.
+      </p>
     </div>
   </section>
 
   <main class="container">
 
     <section id="catalogue" class="catalog-section">
-      <div class="section-top anim-rise" style="--delay: 80ms;">
+      <div class="section-head anim-enter" style="--delay: 120ms;">
         <h2>Festivals à découvrir</h2>
-        <p class="section-subtitle">
-          Recherchez par nom, ville, département, région, période ou discipline artistique.
+        <p class="section-sub">
+          Recherchez par nom, discipline, ville, département, région ou période.
         </p>
       </div>
 
-      <div class="controls-bar anim-rise" style="--delay: 140ms;">
+      <div class="controls-bar anim-enter" style="--delay: 180ms;">
         <div class="search-wrap">
           <input
             type="search"
             id="searchInput"
             class="control-input"
-            placeholder="Rechercher un festival, une ville, un département, une période..."
+            placeholder="Rechercher un festival, une ville, un département..."
             aria-label="Rechercher un festival"
             autocomplete="off"
           >
@@ -95,16 +82,16 @@
         </select>
       </div>
 
-      <div id="quickChips" class="quick-chips anim-rise" style="--delay: 190ms;" role="group" aria-label="Filtres rapides"></div>
+      <div id="quickChips" class="quick-chips anim-enter" style="--delay: 220ms;" role="group" aria-label="Filtres rapides"></div>
 
       <div id="festivalsGrid" class="cards-grid"></div>
     </section>
 
-    <section id="licence" class="legal-section">
-      <div class="legal-card">
-        <h2>Licence ouverte &amp; respect de la vie privée</h2>
+    <section id="licence" class="legal-band">
+      <div class="legal-box">
+        <h2>Licence ouverte &amp; confidentialité</h2>
         <p>
-          Ce répertoire est publié par <strong>NVO987</strong> (<a href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">nvo987.fr</a>) à partir des données publiques <em>Panorama des festivals</em> (Ministère de la Culture, via <code>data.gouv.fr</code>), diffusées sous <strong>Licence Ouverte / Open Licence 2.0</strong>. Le site fonctionne sans cookie publicitaire ni suivi de navigation.
+          Publié par <strong>NVO987</strong> (<a href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">nvo987.fr</a>) à partir des données ouvertes <em>Panorama des festivals</em> (Ministère de la Culture, via <code>data.gouv.fr</code>) sous <strong>Licence Ouverte 2.0</strong>. Sans cookie publicitaire ni suivi.
         </p>
       </div>
     </section>
@@ -113,26 +100,26 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
+      <div class="footer-top">
+        <div class="footer-brand-col">
           <p class="footer-brand">NVO987.eu</p>
-          <p class="footer-copy">
-            Répertoire culturel des festivals en France, conçu pour une lecture fluide et élégante sur ordinateur, tablette et mobile.
+          <p class="footer-desc">
+            Répertoire culturel des festivals en France, pensé pour une lecture fluide sur ordinateur, tablette et mobile.
           </p>
         </div>
 
         <div class="footer-col">
-          <h3 class="footer-heading">Navigation</h3>
-          <ul class="footer-links">
-            <li><a href="#catalogue">Festivals</a></li>
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="#catalogue">Catalogue des festivals</a></li>
             <li><a href="#licence">Licence Ouverte 2.0</a></li>
             <li><a href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">Portail NVO987</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h3 class="footer-heading">Disciplines</h3>
-          <ul class="footer-links">
+          <h3>Repères</h3>
+          <ul>
             <li><a href="#catalogue" data-preset="musique">Musiques &amp; concerts</a></li>
             <li><a href="#catalogue" data-preset="theatre">Théâtre &amp; scènes</a></li>
             <li><a href="#catalogue" data-preset="cinema">Cinéma</a></li>
@@ -141,7 +128,7 @@
         </div>
       </div>
 
-      <div class="footer-bottom">
+      <div class="footer-base">
         <p>NVO987 · Panorama des festivals — Licence Ouverte 2.0</p>
       </div>
     </div>
@@ -240,27 +227,13 @@
       function createCard(item, index) {
         const card = document.createElement("article");
         card.className = "festival-card anim-card";
-        card.style.setProperty("--card-delay", `${Math.min(index, 14) * 30}ms`);
-
-        const top = document.createElement("div");
-        top.className = "card-top";
+        card.style.setProperty("--card-delay", `${Math.min(index, 12) * 26}ms`);
 
         if (item.discipline) {
           const badge = document.createElement("span");
           badge.className = "card-badge";
           badge.textContent = item.discipline;
-          top.appendChild(badge);
-        }
-
-        if (item.period && String(item.period).trim()) {
-          const period = document.createElement("span");
-          period.className = "card-period";
-          period.textContent = String(item.period).trim();
-          top.appendChild(period);
-        }
-
-        if (top.childNodes.length) {
-          card.appendChild(top);
+          card.appendChild(badge);
         }
 
         const title = document.createElement("h3");
@@ -279,6 +252,13 @@
           loc.className = "card-location";
           loc.textContent = locParts.join(" · ");
           card.appendChild(loc);
+        }
+
+        if (item.period && String(item.period).trim()) {
+          const per = document.createElement("p");
+          per.className = "card-period";
+          per.textContent = String(item.period).trim();
+          card.appendChild(per);
         }
 
         if (item.url && String(item.url).trim()) {
