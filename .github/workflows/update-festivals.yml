@@ -23,6 +23,7 @@ jobs:
           import csv
           import io
           import json
+          import re
           import unicodedata
           import urllib.error
           import urllib.request
@@ -33,12 +34,38 @@ jobs:
           TIMEOUT_SEC = 6
           DEAD_STATUSES = {404, 410, 451, 500, 502, 503, 504}
 
+          NOW = datetime.now(timezone.utc)
+          CURRENT_YEAR = NOW.year
+          CURRENT_MONTH = NOW.month
+
+          MONTHS_FR = {
+              "janvier": 1, "janv": 1,
+              "fevrier": 2, "fevr": 2, "février": 2,
+              "mars": 3,
+              "avril": 4, "avr": 4,
+              "mai": 5,
+              "juin": 6,
+              "juillet": 7, "juil": 7,
+              "aout": 8, "août": 8,
+              "septembre": 9, "sept": 9,
+              "octobre": 10, "oct": 10,
+              "novembre": 11, "nov": 11,
+              "decembre": 12, "dec": 12, "décembre": 12,
+          }
+
           def norm_key(k):
               if not k:
                   return ""
               k = unicodedata.normalize("NFD", str(k))
               k = "".join(ch for ch in k if unicodedata.category(ch) != "Mn")
               return k.lower().strip().replace(" ", "_")
+
+          def norm_text(s):
+              if not s:
+                  return ""
+              s = unicodedata.normalize("NFD", str(s))
+              s = "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
+              return re.sub(r"\s+", " ", s.lower()).strip()
 
           def find_value(norm_row, candidates):
               for cand in candidates:
@@ -55,6 +82,35 @@ jobs:
                           if sval:
                               return sval
               return None
+
+          def is_expired_period(period_str):
+              if not period_str:
+                  return False
+              txt = norm_text(period_str)
+              if not txt:
+                  return False
+
+              # Ha kifejezetten régebbi évszám szerepel benne, és nem említi a jelenlegi vagy későbbi évet
+              years = [int(y) for y in re.findall(r"\b(20\d{2})\b", txt)]
+              if years:
+                  max_year = max(years)
+                  if max_year < CURRENT_YEAR:
+                      return True
+
+              # Ha a jelenlegi évhez kötött vagy év nélküli konkrét hónapok szerepelnek,
+              # és minden említett hónap szigorúan az aktuális hónap előtt van
+              found_months = []
+              for m_name, m_num in MONTHS_FR.items():
+                  if re.search(rf"\b{re.escape(m_name)}\b", txt):
+                      found_months.append(m_num)
+
+              if found_months and (CURRENT_YEAR in years or not years):
+                  # Szezonális kifejezések ("ete", "automne", "hiver", "printemps") esetén ne dobjuk ki automatikusan
+                  has_season = bool(re.search(r"\b(printemps|ete|automne|hiver)\b", txt))
+                  if not has_season and max(found_months) < CURRENT_MONTH:
+                      return True
+
+              return False
 
           def clean_url(raw_url):
               if not raw_url:
@@ -143,6 +199,7 @@ jobs:
 
           candidates = []
           skipped_no_url = 0
+          skipped_expired = 0
 
           for row in reader:
               norm_row = {norm_key(k): v for k, v in row.items() if k is not None}
@@ -153,6 +210,16 @@ jobs:
                   "nom"
               ])
               if not title:
+                  continue
+
+              period = find_value(norm_row, [
+                  "periode_principale_de_deroulement_du_festival",
+                  "periode_principale",
+                  "periode"
+              ])
+
+              if is_expired_period(period):
+                  skipped_expired += 1
                   continue
 
               site_url = clean_url(find_value(norm_row, [
@@ -168,11 +235,6 @@ jobs:
                   "discipline_dominante",
                   "discipline",
                   "domaine"
-              ])
-              period = find_value(norm_row, [
-                  "periode_principale_de_deroulement_du_festival",
-                  "periode_principale",
-                  "periode"
               ])
               city = find_value(norm_row, [
                   "commune_principale_de_deroulement",
@@ -230,6 +292,7 @@ jobs:
 
           print(
               f"Finished. Saved: {len(all_records)}, "
+              f"skipped (expired): {skipped_expired}, "
               f"skipped (no url): {skipped_no_url}, "
               f"skipped (404/dead url): {skipped_dead_url}"
           )
