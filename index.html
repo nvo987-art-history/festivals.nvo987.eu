@@ -4,110 +4,114 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NVO987 — Festivals en France</title>
-  <meta name="description" content="NVO987 — Culture Visuelle Moderne et Contemporaine. Répertoire de festivals en France.">
+  <meta name="description" content="NVO987 — Culture Visuelle Moderne et Contemporaine. Répertoire des festivals en France.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://festivals.nvo987.eu/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="top-header">
-    <div class="container header-row">
-      <a class="brand-mark" href="https://festivals.nvo987.eu/">NVO987</a>
-      <nav class="top-nav" aria-label="Navigation">
-        <a href="#catalogue">Festivals</a>
-        <a href="#mentions-legales">Licence &amp; Mentions</a>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="https://festivals.nvo987.eu/">NVO987</a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#repertoire">Répertoire</a>
+        <a href="#mentions-legales">Licence</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <section class="visual-banner" aria-label="Bannière culturelle">
-    <div class="banner-backdrop" aria-hidden="true"></div>
-    <div class="container banner-stage">
-      <p class="banner-kicker">NVO987 · Scènes &amp; Rencontres</p>
-      <h1 class="banner-title">Festivals en <span>France</span></h1>
-      <div class="banner-accent-bar" aria-hidden="true"></div>
+  <section class="art-banner" aria-label="Bannière artistique">
+    <div class="art-banner-grid" aria-hidden="true"></div>
+    <div class="art-banner-glow" aria-hidden="true"></div>
+    <div class="container banner-inner">
+      <div class="banner-mark">
+        <span class="banner-rule"></span>
+        <span class="banner-sub">NVO987 · France</span>
+      </div>
+      <h1 class="banner-headline">Festivals <em>en</em> France</h1>
     </div>
   </section>
 
-  <main class="container main-content">
+  <main class="container main-wrap">
 
-    <section id="catalogue" class="catalog-block">
-      <div class="catalog-head">
-        <h2>Répertoire des festivals</h2>
-        <div class="filter-row">
-          <div class="search-box">
-            <input
-              type="search"
-              id="searchInput"
-              class="field-input"
-              placeholder="Rechercher un festival, une ville, un département..."
-              aria-label="Rechercher un festival"
-              autocomplete="off"
-            >
-            <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="Effacer" title="Effacer">
-              &times;
-            </button>
-          </div>
-
-          <select id="disciplineSelect" class="field-select" aria-label="Discipline">
-            <option value="">Toutes les disciplines</option>
-          </select>
-
-          <select id="limitSelect" class="field-select" aria-label="Affichage">
-            <option value="12">12</option>
-            <option value="24" selected>24</option>
-            <option value="48">48</option>
-            <option value="all">Tout</option>
-          </select>
+    <section id="repertoire" class="directory-section">
+      <div class="toolbar">
+        <div class="search-field">
+          <input
+            type="search"
+            id="searchInput"
+            class="ui-input"
+            placeholder="Rechercher un festival, une commune, un département..."
+            aria-label="Rechercher un festival"
+            autocomplete="off"
+          >
+          <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="Effacer" title="Effacer">
+            &times;
+          </button>
         </div>
+
+        <select id="regionSelect" class="ui-select" aria-label="Filtrer par région">
+          <option value="">Toutes les régions</option>
+        </select>
+
+        <select id="disciplineSelect" class="ui-select" aria-label="Filtrer par discipline">
+          <option value="">Toutes les disciplines</option>
+        </select>
+
+        <select id="limitSelect" class="ui-select" aria-label="Nombre d'éléments">
+          <option value="18">18</option>
+          <option value="36" selected>36</option>
+          <option value="72">72</option>
+          <option value="all">Tout</option>
+        </select>
       </div>
 
-      <div id="festivalsGrid" class="festivals-grid"></div>
+      <div id="festivalsGrid" class="cards-grid"></div>
     </section>
 
-    <section id="mentions-legales" class="legal-section">
-      <div class="legal-card">
+    <section id="mentions-legales" class="legal-block">
+      <div class="legal-panel">
         <h2>Mentions légales &amp; Licence Ouverte 2.0</h2>
-        <p class="legal-lead">
-          Les données relatives aux festivals proviennent du jeu de données public <em>Panorama des festivals</em> publié par le <strong>Ministère de la Culture</strong> sur <a href="https://www.data.gouv.fr/datasets/panorama-des-festivals/" target="_blank" rel="noopener noreferrer">data.gouv.fr</a>, mis à disposition sous <strong>Licence Ouverte / Open Licence 2.0</strong>.
+        <p>
+          <strong>Source des données :</strong> jeu de données public <em>Liste des festivals en France</em> produit par le <strong>Ministère de la Culture</strong> et publié sur <a href="https://www.data.gouv.fr/datasets/liste-des-festivals-en-france/" target="_blank" rel="noopener noreferrer">data.gouv.fr</a> (ainsi que sur <a href="https://culture.data.gouv.fr/datasets/liste-des-festivals-en-france/" target="_blank" rel="noopener noreferrer">culture.data.gouv.fr</a>), réutilisé conformément aux dispositions de la <strong>Licence Ouverte / Open Licence 2.0</strong>.
         </p>
-        <p class="legal-meta">
-          <strong>Date de dernière mise à jour des données :</strong> <span id="legalUpdatedDate">en cours de chargement</span>.
+        <p>
+          <strong>Dates de mise à jour :</strong> jeu de données source mis à jour le <span id="sourceUpdatedDate">17 septembre 2026</span> ; synchronisation du présent répertoire effectuée le <span id="localUpdatedDate">en cours</span>.
         </p>
-        <p class="legal-disclaimer">
-          Conformément à la Licence Ouverte 2.0, la mention de la source et de la date de mise à jour est assurée. Cette présentation éditoriale est indépendante : elle ne confère aucun caractère officiel à la réutilisation et ne saurait suggérer une quelconque reconnaissance, caution ou validation du Ministère de la Culture ou de toute autre autorité publique. Les informations sont fournies en l’état, sans garantie autre que celles prévues par la licence, sous la responsabilité de l’éditeur.
+        <p class="legal-note">
+          Conformément à la Licence Ouverte 2.0, l’origine et la date de mise à jour des informations sont mentionnées. Cette publication éditoriale par <strong>NVO987</strong> est strictement indépendante : elle ne revêt aucun caractère officiel et n’implique aucune validation, caution ou reconnaissance du Ministère de la Culture ou de toute autre administration publique. Les informations sont mises à disposition en l’état, sans garantie d’exhaustivité ni de mise à jour continue, sous la responsabilité de l’éditeur.
         </p>
       </div>
     </section>
 
   </main>
 
-  <footer id="contact" class="premium-footer">
+  <footer id="contact" class="site-footer">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-identity">
-          <p class="footer-logo">NVO987</p>
-          <p class="footer-tagline">Culture Visuelle Moderne et Contemporaine</p>
+      <div class="footer-layout">
+        <div class="footer-brand-block">
+          <p class="footer-title">NVO987</p>
+          <p class="footer-subtitle">Culture Visuelle Moderne et Contemporaine</p>
         </div>
 
-        <div class="footer-links-col">
+        <div class="footer-col">
           <h3>Contact</h3>
-          <a class="footer-link" href="mailto:nvo@nvo987.fr">nvo@nvo987.fr</a>
+          <a class="footer-anchor" href="mailto:nvo@nvo987.fr">nvo@nvo987.fr</a>
         </div>
 
-        <div class="footer-links-col">
-          <h3>Sites</h3>
-          <a class="footer-link" href="https://www.nvo987.fr" target="_blank" rel="noopener noreferrer">www.nvo987.fr</a>
-          <a class="footer-link" href="https://www.nvo987.eu" target="_blank" rel="noopener noreferrer">www.nvo987.eu</a>
+        <div class="footer-col">
+          <h3>Portails</h3>
+          <a class="footer-anchor" href="https://www.nvo987.fr" target="_blank" rel="noopener noreferrer">www.nvo987.fr</a>
+          <a class="footer-anchor" href="https://www.nvo987.eu" target="_blank" rel="noopener noreferrer">www.nvo987.eu</a>
         </div>
       </div>
 
-      <div class="footer-bottom">
+      <div class="footer-end">
         <p>NVO987 — Culture Visuelle Moderne et Contemporaine</p>
       </div>
     </div>
@@ -117,10 +121,12 @@
     (function () {
       const searchInput = document.getElementById("searchInput");
       const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const regionSelect = document.getElementById("regionSelect");
       const disciplineSelect = document.getElementById("disciplineSelect");
       const limitSelect = document.getElementById("limitSelect");
       const grid = document.getElementById("festivalsGrid");
-      const legalUpdatedDate = document.getElementById("legalUpdatedDate");
+      const sourceUpdatedDate = document.getElementById("sourceUpdatedDate");
+      const localUpdatedDate = document.getElementById("localUpdatedDate");
 
       let allFestivals = [];
       let debounceTimer = null;
@@ -136,7 +142,7 @@
       }
 
       function formatFrDate(isoStr) {
-        if (!isoStr) return "non précisée";
+        if (!isoStr) return null;
         const d = new Date(isoStr);
         if (Number.isNaN(d.getTime())) return isoStr;
         return d.toLocaleDateString("fr-FR", {
@@ -146,22 +152,22 @@
         });
       }
 
-      function populateDisciplines(records) {
+      function populateSelect(selectEl, defaultLabel, values) {
         const set = new Set();
-        records.forEach((item) => {
-          if (item.discipline && String(item.discipline).trim()) {
-            set.add(String(item.discipline).trim());
+        values.forEach((v) => {
+          if (v && String(v).trim()) {
+            set.add(String(v).trim());
           }
         });
 
-        disciplineSelect.innerHTML = '<option value="">Toutes les disciplines</option>';
+        selectEl.innerHTML = `<option value="">${defaultLabel}</option>`;
         Array.from(set)
           .sort((a, b) => a.localeCompare(b, "fr"))
-          .forEach((disc) => {
+          .forEach((val) => {
             const opt = document.createElement("option");
-            opt.value = disc;
-            opt.textContent = disc;
-            disciplineSelect.appendChild(opt);
+            opt.value = val;
+            opt.textContent = val;
+            selectEl.appendChild(opt);
           });
       }
 
@@ -170,14 +176,14 @@
         card.className = "festival-card";
 
         if (item.discipline) {
-          const tag = document.createElement("span");
-          tag.className = "card-tag";
-          tag.textContent = item.discipline;
-          card.appendChild(tag);
+          const badge = document.createElement("span");
+          badge.className = "card-discipline";
+          badge.textContent = item.discipline;
+          card.appendChild(badge);
         }
 
-        const title = document.createElement("h3");
-        title.className = "card-title";
+        const title = document.createElement("h2");
+        title.className = "card-name";
         title.textContent = item.title || "Festival";
         card.appendChild(title);
 
@@ -189,21 +195,21 @@
 
         if (locParts.length) {
           const loc = document.createElement("p");
-          loc.className = "card-loc";
+          loc.className = "card-place";
           loc.textContent = locParts.join(" · ");
           card.appendChild(loc);
         }
 
         if (item.period && String(item.period).trim()) {
           const period = document.createElement("p");
-          period.className = "card-period";
+          period.className = "card-season";
           period.textContent = String(item.period).trim();
           card.appendChild(period);
         }
 
         if (item.url && String(item.url).trim()) {
           const link = document.createElement("a");
-          link.className = "card-cta";
+          link.className = "card-link";
           link.href = String(item.url).trim();
           link.target = "_blank";
           link.rel = "noopener noreferrer";
@@ -218,10 +224,12 @@
         clearSearchBtn.style.display = searchInput.value.trim() ? "flex" : "none";
 
         const tokens = normalize(searchInput.value).split(" ").filter(Boolean);
+        const selectedRegion = regionSelect.value;
         const selectedDisc = disciplineSelect.value;
         const limitVal = limitSelect.value;
 
         const filtered = allFestivals.filter((item) => {
+          if (selectedRegion && item.region !== selectedRegion) return false;
           if (selectedDisc && item.discipline !== selectedDisc) return false;
           if (!tokens.length) return true;
 
@@ -245,8 +253,8 @@
 
         if (!list.length) {
           const empty = document.createElement("div");
-          empty.className = "empty-box";
-          empty.textContent = "Aucun résultat trouvé.";
+          empty.className = "empty-panel";
+          empty.textContent = "Aucun festival ne correspond à ces critères.";
           grid.appendChild(empty);
           return;
         }
@@ -268,17 +276,33 @@
         })
         .then((data) => {
           allFestivals = Array.isArray(data.records) ? data.records : [];
-          if (legalUpdatedDate) {
-            legalUpdatedDate.textContent = formatFrDate(data.updated_at);
+
+          const srcDate = formatFrDate(data.source_updated_at);
+          if (srcDate && sourceUpdatedDate) {
+            sourceUpdatedDate.textContent = srcDate;
           }
-          populateDisciplines(allFestivals);
+
+          const locDate = formatFrDate(data.updated_at);
+          if (locDate && localUpdatedDate) {
+            localUpdatedDate.textContent = locDate;
+          }
+
+          populateSelect(
+            regionSelect,
+            "Toutes les régions",
+            allFestivals.map((x) => x.region)
+          );
+          populateSelect(
+            disciplineSelect,
+            "Toutes les disciplines",
+            allFestivals.map((x) => x.discipline)
+          );
+
           render();
         })
         .catch(() => {
-          if (legalUpdatedDate) {
-            legalUpdatedDate.textContent = "indisponible";
-          }
-          grid.innerHTML = '<div class="empty-box">Impossible de charger les festivals.</div>';
+          if (localUpdatedDate) localUpdatedDate.textContent = "indisponible";
+          grid.innerHTML = '<div class="empty-panel">Impossible de charger les données du répertoire.</div>';
         });
 
       searchInput.addEventListener("input", scheduleRender);
@@ -287,6 +311,7 @@
         render();
         searchInput.focus();
       });
+      regionSelect.addEventListener("change", render);
       disciplineSelect.addEventListener("change", render);
       limitSelect.addEventListener("change", render);
     })();
