@@ -1,4 +1,4 @@
-name: Update Festivals JSON (data.gouv.fr)
+name: Update Festivals JSON (Liste des festivals en France)
 
 on:
   schedule:
@@ -17,21 +17,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download and verify French festivals from data.gouv.fr
+      - name: Download and verify Liste des festivals en France
         run: |
           python3 <<'PY'
           import csv
           import io
           import json
-          import re
           import unicodedata
           import urllib.error
           import urllib.request
           from concurrent.futures import ThreadPoolExecutor, as_completed
           from datetime import datetime, timezone
 
-          MIN_YEAR = 2026
-          MAX_WORKERS = 20
+          MAX_WORKERS = 24
           TIMEOUT_SEC = 6
           DEAD_STATUSES = {404, 410, 451, 500, 502, 503, 504}
 
@@ -58,20 +56,11 @@ jobs:
                               return sval
               return None
 
-          def extract_years(*texts):
-              years = set()
-              for txt in texts:
-                  if not txt:
-                      continue
-                  for match in re.findall(r"\b(20\d{2})\b", str(txt)):
-                      years.add(int(match))
-              return sorted(years)
-
           def clean_url(raw_url):
               if not raw_url:
                   return None
               u = str(raw_url).strip()
-              if not u or u.lower() in {"nc", "n/a", "non", "aucun", "sans"}:
+              if not u or u.lower() in {"nc", "n/a", "non", "aucun", "sans", "neant", "néant"}:
                   return None
               if not u.startswith(("http://", "https://")):
                   u = "https://" + u
@@ -81,7 +70,7 @@ jobs:
 
           def check_url_alive(url):
               headers = {
-                  "User-Agent": "Mozilla/5.0 (compatible; NVO987LinkChecker/1.0; +https://nvo987.fr)",
+                  "User-Agent": "Mozilla/5.0 (compatible; NVO987LinkChecker/1.0; +https://www.nvo987.fr)",
                   "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
               }
               for method in ("HEAD", "GET"):
@@ -104,7 +93,7 @@ jobs:
                       return False
               return False
 
-          DATASET_API = "https://www.data.gouv.fr/api/1/datasets/panorama-des-festivals/"
+          DATASET_API = "https://www.data.gouv.fr/api/1/datasets/liste-des-festivals-en-france/"
 
           req = urllib.request.Request(
               DATASET_API,
@@ -117,16 +106,21 @@ jobs:
           with urllib.request.urlopen(req, timeout=60) as resp:
               meta = json.loads(resp.read().decode("utf-8"))
 
+          dataset_last_modified = meta.get("last_modified") or ""
           csv_url = None
+          csv_last_modified = ""
+
           for res in meta.get("resources", []):
               fmt = (res.get("format") or "").lower()
               url = res.get("url") or ""
-              if fmt == "csv" or url.lower().endswith(".csv"):
+              title = (res.get("title") or "").lower()
+              if fmt == "csv" or url.lower().endswith(".csv") or "csv" in title:
                   csv_url = url
+                  csv_last_modified = res.get("last_modified") or dataset_last_modified
                   break
 
           if not csv_url:
-              raise RuntimeError("Nem található CSV erőforrás a data.gouv.fr adatkészletben.")
+              raise RuntimeError("Nem található CSV erőforrás a liste-des-festivals-en-france adatkészletben.")
 
           print(f"Downloading CSV from: {csv_url}")
 
@@ -149,7 +143,6 @@ jobs:
 
           candidates = []
           skipped_no_url = 0
-          skipped_before_2026 = 0
 
           for row in reader:
               norm_row = {norm_key(k): v for k, v in row.items() if k is not None}
@@ -194,17 +187,6 @@ jobs:
                   "region_principale_de_deroulement",
                   "region"
               ])
-              date_info = find_value(norm_row, [
-                  "date_de_creation",
-                  "annee",
-                  "edition",
-                  "date"
-              ])
-
-              years = extract_years(title, period, date_info)
-              if years and max(years) < MIN_YEAR:
-                  skipped_before_2026 += 1
-                  continue
 
               candidates.append({
                   "title": title,
@@ -230,6 +212,7 @@ jobs:
                       alive_map[u] = False
 
           all_records = [item for item in candidates if alive_map.get(item["url"])]
+          all_records.sort(key=lambda x: x["title"].lower())
           skipped_dead_url = len(candidates) - len(all_records)
 
           if not all_records:
@@ -237,7 +220,8 @@ jobs:
 
           output = {
               "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-              "source": "Ministère de la Culture — Panorama des festivals (data.gouv.fr, Licence Ouverte 2.0)",
+              "source_updated_at": csv_last_modified or dataset_last_modified,
+              "source": "Ministère de la Culture — Liste des festivals en France (data.gouv.fr, Licence Ouverte 2.0)",
               "records": all_records
           }
 
@@ -247,7 +231,6 @@ jobs:
           print(
               f"Finished. Saved: {len(all_records)}, "
               f"skipped (no url): {skipped_no_url}, "
-              f"skipped (<{MIN_YEAR}): {skipped_before_2026}, "
               f"skipped (404/dead url): {skipped_dead_url}"
           )
           PY
@@ -256,15 +239,6 @@ jobs:
         run: |
           python3 -m json.tool festivals.json > /dev/null
           echo "festivals.json is valid JSON."
-
-      - name: Show record count
-        run: |
-          python3 <<'PY'
-          import json
-          with open("festivals.json", encoding="utf-8") as f:
-              data = json.load(f)
-          print(f"Total records: {len(data.get('records', []))}")
-          PY
 
       - name: Commit and push if changed
         run: |
@@ -276,7 +250,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Auto-update festivals.json (filtered live URLs & 2026+)"
+            git commit -m "Auto-update festivals.json (Liste des festivals en France)"
             git pull --rebase --autostash origin main
             git push
           fi
