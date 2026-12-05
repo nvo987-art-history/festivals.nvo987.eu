@@ -3,133 +3,112 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Festivals en France — NVO987</title>
-  <meta name="description" content="Répertoire culturel des festivals en France — Licence Ouverte 2.0, sans cookies ni suivi.">
+  <title>NVO987 — Festivals en France</title>
+  <meta name="description" content="NVO987 — Culture Visuelle Moderne et Contemporaine. Répertoire de festivals en France.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://festivals.nvo987.eu/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="top-banner" role="region" aria-label="Sélection culturelle">
-    <div class="banner-glow" aria-hidden="true"></div>
-    <div class="container banner-inner">
-      <span class="banner-tag">NVO987</span>
-      <p class="banner-copy">Festivals en France · Sélection active &amp; liens vérifiés</p>
-      <a href="#catalogue" class="banner-action">Explorer &rarr;</a>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="https://festivals.nvo987.eu/">NVO987.eu</a>
-      <nav class="main-nav" aria-label="Navigation principale">
+  <header class="top-header">
+    <div class="container header-row">
+      <a class="brand-mark" href="https://festivals.nvo987.eu/">NVO987</a>
+      <nav class="top-nav" aria-label="Navigation">
         <a href="#catalogue">Festivals</a>
-        <a href="#licence">Licence</a>
-        <a href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">Portail</a>
+        <a href="#mentions-legales">Licence &amp; Mentions</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="container">
-      <p class="hero-kicker anim-enter" style="--delay: 0ms;">Agenda culturel · France</p>
-      <h1 class="anim-enter" style="--delay: 70ms;">Festivals en France</h1>
-      <div class="hero-line anim-enter" style="--delay: 140ms;" aria-hidden="true"></div>
-      <p class="hero-lead anim-enter" style="--delay: 200ms;">
-        Musique, théâtre, danse, cinéma et créations pluridisciplinaires à travers les régions et départements de France.
-      </p>
+  <section class="visual-banner" aria-label="Bannière culturelle">
+    <div class="banner-backdrop" aria-hidden="true"></div>
+    <div class="container banner-stage">
+      <p class="banner-kicker">NVO987 · Scènes &amp; Rencontres</p>
+      <h1 class="banner-title">Festivals en <span>France</span></h1>
+      <div class="banner-accent-bar" aria-hidden="true"></div>
     </div>
   </section>
 
-  <main class="container">
+  <main class="container main-content">
 
-    <section id="catalogue" class="catalog-section">
-      <div class="section-head anim-enter" style="--delay: 120ms;">
-        <h2>Festivals à découvrir</h2>
-        <p class="section-sub">
-          Recherchez par nom, discipline, ville, département, région ou période.
-        </p>
-      </div>
+    <section id="catalogue" class="catalog-block">
+      <div class="catalog-head">
+        <h2>Répertoire des festivals</h2>
+        <div class="filter-row">
+          <div class="search-box">
+            <input
+              type="search"
+              id="searchInput"
+              class="field-input"
+              placeholder="Rechercher un festival, une ville, un département..."
+              aria-label="Rechercher un festival"
+              autocomplete="off"
+            >
+            <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="Effacer" title="Effacer">
+              &times;
+            </button>
+          </div>
 
-      <div class="controls-bar anim-enter" style="--delay: 180ms;">
-        <div class="search-wrap">
-          <input
-            type="search"
-            id="searchInput"
-            class="control-input"
-            placeholder="Rechercher un festival, une ville, un département..."
-            aria-label="Rechercher un festival"
-            autocomplete="off"
-          >
-          <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="Effacer la recherche" title="Effacer">
-            &times;
-          </button>
+          <select id="disciplineSelect" class="field-select" aria-label="Discipline">
+            <option value="">Toutes les disciplines</option>
+          </select>
+
+          <select id="limitSelect" class="field-select" aria-label="Affichage">
+            <option value="12">12</option>
+            <option value="24" selected>24</option>
+            <option value="48">48</option>
+            <option value="all">Tout</option>
+          </select>
         </div>
-
-        <select id="disciplineSelect" class="control-select" aria-label="Filtrer par discipline">
-          <option value="">Toutes les disciplines</option>
-        </select>
-
-        <select id="limitSelect" class="control-select" aria-label="Nombre de résultats affichés">
-          <option value="12">12 résultats</option>
-          <option value="24" selected>24 résultats</option>
-          <option value="48">48 résultats</option>
-          <option value="all">Tout afficher</option>
-        </select>
       </div>
 
-      <div id="quickChips" class="quick-chips anim-enter" style="--delay: 220ms;" role="group" aria-label="Filtres rapides"></div>
-
-      <div id="festivalsGrid" class="cards-grid"></div>
+      <div id="festivalsGrid" class="festivals-grid"></div>
     </section>
 
-    <section id="licence" class="legal-band">
-      <div class="legal-box">
-        <h2>Licence ouverte &amp; confidentialité</h2>
-        <p>
-          Publié par <strong>NVO987</strong> (<a href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">nvo987.fr</a>) à partir des données ouvertes <em>Panorama des festivals</em> (Ministère de la Culture, via <code>data.gouv.fr</code>) sous <strong>Licence Ouverte 2.0</strong>. Sans cookie publicitaire ni suivi.
+    <section id="mentions-legales" class="legal-section">
+      <div class="legal-card">
+        <h2>Mentions légales &amp; Licence Ouverte 2.0</h2>
+        <p class="legal-lead">
+          Les données relatives aux festivals proviennent du jeu de données public <em>Panorama des festivals</em> publié par le <strong>Ministère de la Culture</strong> sur <a href="https://www.data.gouv.fr/datasets/panorama-des-festivals/" target="_blank" rel="noopener noreferrer">data.gouv.fr</a>, mis à disposition sous <strong>Licence Ouverte / Open Licence 2.0</strong>.
+        </p>
+        <p class="legal-meta">
+          <strong>Date de dernière mise à jour des données :</strong> <span id="legalUpdatedDate">en cours de chargement</span>.
+        </p>
+        <p class="legal-disclaimer">
+          Conformément à la Licence Ouverte 2.0, la mention de la source et de la date de mise à jour est assurée. Cette présentation éditoriale est indépendante : elle ne confère aucun caractère officiel à la réutilisation et ne saurait suggérer une quelconque reconnaissance, caution ou validation du Ministère de la Culture ou de toute autre autorité publique. Les informations sont fournies en l’état, sans garantie autre que celles prévues par la licence, sous la responsabilité de l’éditeur.
         </p>
       </div>
     </section>
 
   </main>
 
-  <footer class="site-footer">
+  <footer id="contact" class="premium-footer">
     <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand-col">
-          <p class="footer-brand">NVO987.eu</p>
-          <p class="footer-desc">
-            Répertoire culturel des festivals en France, pensé pour une lecture fluide sur ordinateur, tablette et mobile.
-          </p>
+      <div class="footer-grid">
+        <div class="footer-identity">
+          <p class="footer-logo">NVO987</p>
+          <p class="footer-tagline">Culture Visuelle Moderne et Contemporaine</p>
         </div>
 
-        <div class="footer-col">
-          <h3>Navigation</h3>
-          <ul>
-            <li><a href="#catalogue">Catalogue des festivals</a></li>
-            <li><a href="#licence">Licence Ouverte 2.0</a></li>
-            <li><a href="https://nvo987.fr" target="_blank" rel="noopener noreferrer">Portail NVO987</a></li>
-          </ul>
+        <div class="footer-links-col">
+          <h3>Contact</h3>
+          <a class="footer-link" href="mailto:nvo@nvo987.fr">nvo@nvo987.fr</a>
         </div>
 
-        <div class="footer-col">
-          <h3>Repères</h3>
-          <ul>
-            <li><a href="#catalogue" data-preset="musique">Musiques &amp; concerts</a></li>
-            <li><a href="#catalogue" data-preset="theatre">Théâtre &amp; scènes</a></li>
-            <li><a href="#catalogue" data-preset="cinema">Cinéma</a></li>
-            <li><a href="#catalogue" data-preset="danse">Danse &amp; arts vivants</a></li>
-          </ul>
+        <div class="footer-links-col">
+          <h3>Sites</h3>
+          <a class="footer-link" href="https://www.nvo987.fr" target="_blank" rel="noopener noreferrer">www.nvo987.fr</a>
+          <a class="footer-link" href="https://www.nvo987.eu" target="_blank" rel="noopener noreferrer">www.nvo987.eu</a>
         </div>
       </div>
 
-      <div class="footer-base">
-        <p>NVO987 · Panorama des festivals — Licence Ouverte 2.0</p>
+      <div class="footer-bottom">
+        <p>NVO987 — Culture Visuelle Moderne et Contemporaine</p>
       </div>
     </div>
   </footer>
@@ -140,8 +119,8 @@
       const clearSearchBtn = document.getElementById("clearSearchBtn");
       const disciplineSelect = document.getElementById("disciplineSelect");
       const limitSelect = document.getElementById("limitSelect");
-      const quickChips = document.getElementById("quickChips");
       const grid = document.getElementById("festivalsGrid");
+      const legalUpdatedDate = document.getElementById("legalUpdatedDate");
 
       let allFestivals = [];
       let debounceTimer = null;
@@ -156,84 +135,45 @@
           .trim();
       }
 
-      function getFilteredList() {
-        const tokens = normalize(searchInput.value).split(" ").filter(Boolean);
-        const selectedDiscipline = disciplineSelect.value;
-
-        return allFestivals.filter((item) => {
-          if (selectedDiscipline && item.discipline !== selectedDiscipline) {
-            return false;
-          }
-          if (!tokens.length) return true;
-
-          const haystack = normalize([
-            item.title,
-            item.discipline,
-            item.period,
-            item.address_city,
-            item.department,
-            item.region
-          ].join(" "));
-
-          return tokens.every((token) => haystack.includes(token));
+      function formatFrDate(isoStr) {
+        if (!isoStr) return "non précisée";
+        const d = new Date(isoStr);
+        if (Number.isNaN(d.getTime())) return isoStr;
+        return d.toLocaleDateString("fr-FR", {
+          year: "numeric",
+          month: "long",
+          day: "numeric"
         });
       }
 
       function populateDisciplines(records) {
-        const counts = new Map();
+        const set = new Set();
         records.forEach((item) => {
-          const d = item.discipline && String(item.discipline).trim();
-          if (d) {
-            counts.set(d, (counts.get(d) || 0) + 1);
+          if (item.discipline && String(item.discipline).trim()) {
+            set.add(String(item.discipline).trim());
           }
         });
 
-        const sorted = Array.from(counts.entries())
-          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr"));
-
         disciplineSelect.innerHTML = '<option value="">Toutes les disciplines</option>';
-        sorted.forEach(([disc]) => {
-          const opt = document.createElement("option");
-          opt.value = disc;
-          opt.textContent = disc;
-          disciplineSelect.appendChild(opt);
-        });
-
-        quickChips.innerHTML = "";
-        const allBtn = document.createElement("button");
-        allBtn.type = "button";
-        allBtn.className = "chip-btn is-active";
-        allBtn.textContent = "Tout";
-        allBtn.dataset.value = "";
-        quickChips.appendChild(allBtn);
-
-        sorted.slice(0, 6).forEach(([disc]) => {
-          const chip = document.createElement("button");
-          chip.type = "button";
-          chip.className = "chip-btn";
-          chip.textContent = disc;
-          chip.dataset.value = disc;
-          quickChips.appendChild(chip);
-        });
+        Array.from(set)
+          .sort((a, b) => a.localeCompare(b, "fr"))
+          .forEach((disc) => {
+            const opt = document.createElement("option");
+            opt.value = disc;
+            opt.textContent = disc;
+            disciplineSelect.appendChild(opt);
+          });
       }
 
-      function syncChips() {
-        const current = disciplineSelect.value;
-        quickChips.querySelectorAll(".chip-btn").forEach((btn) => {
-          btn.classList.toggle("is-active", btn.dataset.value === current);
-        });
-      }
-
-      function createCard(item, index) {
+      function createCard(item) {
         const card = document.createElement("article");
-        card.className = "festival-card anim-card";
-        card.style.setProperty("--card-delay", `${Math.min(index, 12) * 26}ms`);
+        card.className = "festival-card";
 
         if (item.discipline) {
-          const badge = document.createElement("span");
-          badge.className = "card-badge";
-          badge.textContent = item.discipline;
-          card.appendChild(badge);
+          const tag = document.createElement("span");
+          tag.className = "card-tag";
+          tag.textContent = item.discipline;
+          card.appendChild(tag);
         }
 
         const title = document.createElement("h3");
@@ -249,21 +189,21 @@
 
         if (locParts.length) {
           const loc = document.createElement("p");
-          loc.className = "card-location";
+          loc.className = "card-loc";
           loc.textContent = locParts.join(" · ");
           card.appendChild(loc);
         }
 
         if (item.period && String(item.period).trim()) {
-          const per = document.createElement("p");
-          per.className = "card-period";
-          per.textContent = String(item.period).trim();
-          card.appendChild(per);
+          const period = document.createElement("p");
+          period.className = "card-period";
+          period.textContent = String(item.period).trim();
+          card.appendChild(period);
         }
 
         if (item.url && String(item.url).trim()) {
           const link = document.createElement("a");
-          link.className = "card-link";
+          link.className = "card-cta";
           link.href = String(item.url).trim();
           link.target = "_blank";
           link.rel = "noopener noreferrer";
@@ -276,27 +216,44 @@
 
       function render() {
         clearSearchBtn.style.display = searchInput.value.trim() ? "flex" : "none";
-        syncChips();
 
-        const filtered = getFilteredList();
+        const tokens = normalize(searchInput.value).split(" ").filter(Boolean);
+        const selectedDisc = disciplineSelect.value;
         const limitVal = limitSelect.value;
-        const displayed = limitVal === "all"
+
+        const filtered = allFestivals.filter((item) => {
+          if (selectedDisc && item.discipline !== selectedDisc) return false;
+          if (!tokens.length) return true;
+
+          const hay = normalize([
+            item.title,
+            item.discipline,
+            item.period,
+            item.address_city,
+            item.department,
+            item.region
+          ].join(" "));
+
+          return tokens.every((t) => hay.includes(t));
+        });
+
+        const list = limitVal === "all"
           ? filtered
           : filtered.slice(0, parseInt(limitVal, 10));
 
         grid.innerHTML = "";
 
-        if (!displayed.length) {
+        if (!list.length) {
           const empty = document.createElement("div");
-          empty.className = "empty-state";
-          empty.textContent = "Aucun festival ne correspond à votre recherche.";
+          empty.className = "empty-box";
+          empty.textContent = "Aucun résultat trouvé.";
           grid.appendChild(empty);
           return;
         }
 
-        const fragment = document.createDocumentFragment();
-        displayed.forEach((item, idx) => fragment.appendChild(createCard(item, idx)));
-        grid.appendChild(fragment);
+        const frag = document.createDocumentFragment();
+        list.forEach((item) => frag.appendChild(createCard(item)));
+        grid.appendChild(frag);
       }
 
       function scheduleRender() {
@@ -311,38 +268,27 @@
         })
         .then((data) => {
           allFestivals = Array.isArray(data.records) ? data.records : [];
+          if (legalUpdatedDate) {
+            legalUpdatedDate.textContent = formatFrDate(data.updated_at);
+          }
           populateDisciplines(allFestivals);
           render();
         })
         .catch(() => {
-          grid.innerHTML = '<div class="empty-state">Impossible de charger la liste des festivals.</div>';
+          if (legalUpdatedDate) {
+            legalUpdatedDate.textContent = "indisponible";
+          }
+          grid.innerHTML = '<div class="empty-box">Impossible de charger les festivals.</div>';
         });
 
       searchInput.addEventListener("input", scheduleRender);
-
       clearSearchBtn.addEventListener("click", () => {
         searchInput.value = "";
         render();
         searchInput.focus();
       });
-
       disciplineSelect.addEventListener("change", render);
       limitSelect.addEventListener("change", render);
-
-      quickChips.addEventListener("click", (e) => {
-        const btn = e.target.closest(".chip-btn");
-        if (!btn) return;
-        disciplineSelect.value = btn.dataset.value || "";
-        render();
-      });
-
-      document.querySelectorAll("[data-preset]").forEach((el) => {
-        el.addEventListener("click", () => {
-          searchInput.value = el.getAttribute("data-preset") || "";
-          disciplineSelect.value = "";
-          render();
-        });
-      });
     })();
   </script>
 </body>
