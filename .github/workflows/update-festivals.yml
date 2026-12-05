@@ -17,12 +17,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download and verify Liste des festivals en France
+      - name: Download, filter, clean and overwrite festivals.json
         run: |
           python3 <<'PY'
           import csv
           import io
           import json
+          import os
           import re
           import unicodedata
           import urllib.error
@@ -52,6 +53,27 @@ jobs:
               "novembre": 11, "nov": 11,
               "decembre": 12, "dec": 12, "décembre": 12,
           }
+
+          SPAM_KEYWORDS = (
+              "casino",
+              "neosurf",
+              "bonus",
+              "dépôt minimum",
+              "depot minimum",
+              "jouer maintenant",
+              "machine à sous",
+              "machine a sous",
+              "poker",
+              "roulette",
+              "blackjack",
+              "free spins",
+              "paris sportifs",
+              "bookmaker",
+              "1xbet",
+              "amonbet",
+              "cashlib",
+              "tournois de machines",
+          )
 
           def norm_key(k):
               if not k:
@@ -90,27 +112,28 @@ jobs:
               if not txt:
                   return False
 
-              # Ha kifejezetten régebbi évszám szerepel benne, és nem említi a jelenlegi vagy későbbi évet
               years = [int(y) for y in re.findall(r"\b(20\d{2})\b", txt)]
-              if years:
-                  max_year = max(years)
-                  if max_year < CURRENT_YEAR:
-                      return True
+              if years and max(years) < CURRENT_YEAR:
+                  return True
 
-              # Ha a jelenlegi évhez kötött vagy év nélküli konkrét hónapok szerepelnek,
-              # és minden említett hónap szigorúan az aktuális hónap előtt van
               found_months = []
               for m_name, m_num in MONTHS_FR.items():
                   if re.search(rf"\b{re.escape(m_name)}\b", txt):
                       found_months.append(m_num)
 
-              if found_months and (CURRENT_YEAR in years or not years):
-                  # Szezonális kifejezések ("ete", "automne", "hiver", "printemps") esetén ne dobjuk ki automatikusan
-                  has_season = bool(re.search(r"\b(printemps|ete|automne|hiver)\b", txt))
-                  if not has_season and max(found_months) < CURRENT_MONTH:
+              has_season = bool(re.search(r"\b(printemps|ete|automne|hiver)\b", txt))
+              if found_months and (CURRENT_YEAR in years or not years) and not has_season:
+                  if max(found_months) < CURRENT_MONTH:
                       return True
 
               return False
+
+          def is_spam_page(html_text):
+              if not html_text:
+                  return False
+              low = html_text.lower()
+              hits = sum(1 for kw in SPAM_KEYWORDS if kw in low)
+              return hits >= 2
 
           def clean_url(raw_url):
               if not raw_url:
@@ -129,25 +152,34 @@ jobs:
                   "User-Agent": "Mozilla/5.0 (compatible; NVO987LinkChecker/1.0; +https://www.nvo987.fr)",
                   "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
               }
-              for method in ("HEAD", "GET"):
-                  req = urllib.request.Request(url, headers=headers, method=method)
-                  try:
-                      with urllib.request.urlopen(req, timeout=TIMEOUT_SEC) as resp:
-                          code = getattr(resp, "status", None) or resp.getcode()
-                          if code in DEAD_STATUSES:
-                              return False
-                          return True
-                  except urllib.error.HTTPError as err:
-                      if err.code in DEAD_STATUSES:
+
+              # Először GET-tel próbáljuk lekérni a tartalmat, hogy a kaszinós / spam oldalakat is kiszűrjük
+              req_get = urllib.request.Request(url, headers=headers, method="GET")
+              try:
+                  with urllib.request.urlopen(req_get, timeout=TIMEOUT_SEC) as resp:
+                      code = getattr(resp, "status", None) or resp.getcode()
+                      if code in DEAD_STATUSES:
                           return False
-                      if method == "HEAD" and err.code in {403, 405}:
-                          continue
+                      body = resp.read(65536).decode("utf-8", errors="ignore")
+                      if is_spam_page(body):
+                          return False
                       return True
-                  except Exception:
-                      if method == "HEAD":
-                          continue
+              except urllib.error.HTTPError as err:
+                  if err.code in DEAD_STATUSES:
                       return False
-              return False
+                  if err.code in {403, 405}:
+                      req_head = urllib.request.Request(url, headers=headers, method="HEAD")
+                      try:
+                          with urllib.request.urlopen(req_head, timeout=TIMEOUT_SEC) as resp:
+                              hcode = getattr(resp, "status", None) or resp.getcode()
+                              return hcode not in DEAD_STATUSES
+                      except urllib.error.HTTPError as herr:
+                          return herr.code not in DEAD_STATUSES
+                      except Exception:
+                          return True
+                  return True
+              except Exception:
+                  return False
 
           DATASET_API = "https://www.data.gouv.fr/api/1/datasets/liste-des-festivals-en-france/"
 
@@ -198,8 +230,10 @@ jobs:
           reader = csv.DictReader(io.StringIO(text), delimiter=delimiter)
 
           candidates = []
+          seen_keys = set()
           skipped_no_url = 0
           skipped_expired = 0
+          skipped_duplicate = 0
 
           for row in reader:
               norm_row = {norm_key(k): v for k, v in row.items() if k is not None}
@@ -250,6 +284,12 @@ jobs:
                   "region"
               ])
 
+              dedup_key = (norm_text(title), norm_text(city), site_url.lower().rstrip("/"))
+              if dedup_key in seen_keys:
+                  skipped_duplicate += 1
+                  continue
+              seen_keys.add(dedup_key)
+
               candidates.append({
                   "title": title,
                   "discipline": discipline,
@@ -275,10 +315,14 @@ jobs:
 
           all_records = [item for item in candidates if alive_map.get(item["url"])]
           all_records.sort(key=lambda x: x["title"].lower())
-          skipped_dead_url = len(candidates) - len(all_records)
+          skipped_dead_or_spam = len(candidates) - len(all_records)
 
           if not all_records:
-              raise RuntimeError("0 élő rekord maradt az URL-ellenőrzés után.")
+              raise RuntimeError("0 élő és tiszta rekord maradt az ellenőrzés után.")
+
+          # Régi fájl eltávolítása, hogy minden futáskor tiszta, teljes felülírás történjen
+          if os.path.exists("festivals.json"):
+              os.remove("festivals.json")
 
           output = {
               "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -293,8 +337,9 @@ jobs:
           print(
               f"Finished. Saved: {len(all_records)}, "
               f"skipped (expired): {skipped_expired}, "
+              f"skipped (duplicate): {skipped_duplicate}, "
               f"skipped (no url): {skipped_no_url}, "
-              f"skipped (404/dead url): {skipped_dead_url}"
+              f"skipped (dead/spam url): {skipped_dead_or_spam}"
           )
           PY
 
@@ -313,7 +358,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Auto-update festivals.json (Liste des festivals en France)"
+            git commit -m "Auto-update festivals.json (clean overwrite)"
             git pull --rebase --autostash origin main
             git push
           fi
