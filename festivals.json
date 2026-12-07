@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T10:10:37Z",
+  "updated_at": "2026-12-07T20:40:41Z",
   "source_updated_at": "2026-09-17T13:51:10.638000+00:00",
   "source": "Ministère de la Culture — Liste des festivals en France (data.gouv.fr, Licence Ouverte 2.0)",
   "records": [
@@ -74,6 +74,15 @@
       "department": "Pyrénées-Atlantiques",
       "region": "Nouvelle-Aquitaine",
       "url": "http://acces-s.org/"
+    },
+    {
+      "title": "Actoral",
+      "discipline": "Pluridisciplinaire",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Marseille",
+      "department": "Bouches-du-Rhône",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "url": "https://www.actoral.org"
     },
     {
       "title": "Afric B.I.I.C",
@@ -371,6 +380,15 @@
       "department": "Gard",
       "region": "Occitanie",
       "url": "https://www.festival-audeladelecran.com/"
+    },
+    {
+      "title": "Aujourd'hui Musiques, Festival des Créations Sonores et Visuelles",
+      "discipline": "Musique",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Perpignan",
+      "department": "Pyrénées-Orientales",
+      "region": "Occitanie",
+      "url": "https://www.theatredelarchipel.org/aujourdhui-musiques#:~:text=Festival%20Aujourd'hui%20Musiques%20%2D%20Cr%C3%A9ation,Archipel%20%2C%20sc%C3%A8ne%20nationale%20de%20Perpignan"
     },
     {
       "title": "Aurores Montréal",
@@ -796,15 +814,6 @@
       "url": "http://www.lanef-musiques.com"
     },
     {
-      "title": "Bistrots D’hiver",
-      "discipline": "Musique",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Flayat",
-      "department": "Creuse",
-      "region": "Nouvelle-Aquitaine",
-      "url": "http://www.pays-sage.net/"
-    },
-    {
       "title": "Blues au 13",
       "discipline": "Musique",
       "period": null,
@@ -904,6 +913,15 @@
       "url": "http://www.annemasse.fr/Culture/Vie-culturelle/Festivals/Bonjour-L-Hiver"
     },
     {
+      "title": "Born to be a live",
+      "discipline": "Spectacle vivant",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Reims",
+      "department": "Marne",
+      "region": "Grand Est",
+      "url": "https://www.manege-reims.eu"
+    },
+    {
       "title": "Bourges Humour et vin",
       "discipline": "Spectacle vivant",
       "period": "Après-saison (6 septembre - 31 décembre)",
@@ -949,15 +967,6 @@
       "url": "https://www.theatredelaquarium.net/festival-bruit"
     },
     {
-      "title": "Bruits Blancs",
-      "discipline": "Musique",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Arceuil",
-      "department": "Val-de-Marne",
-      "region": "Île-de-France",
-      "url": "http://bruitsblancs.fr/"
-    },
-    {
       "title": "Brésil en Mouvements",
       "discipline": "Cinéma, audiovisuel",
       "period": "Après-saison (6 septembre - 31 décembre)",
@@ -992,6 +1001,15 @@
       "department": "Ain",
       "region": "Auvergne-Rhône-Alpes",
       "url": "https://www.facebook.com/viriatfestival"
+    },
+    {
+      "title": "Bulles en Champagne",
+      "discipline": "Livre, littérature",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Vitry-le-François",
+      "department": "Marne",
+      "region": "Grand Est",
+      "url": "http://bdvitrylefrancois.over-blog.com/"
     },
     {
       "title": "Bulles en Nord",
@@ -1082,15 +1100,6 @@
       "department": "Alpes-Maritimes",
       "region": "Provence-Alpes-Côte d'Azur",
       "url": "https://cpc.departement06.fr/c-est-pas-classique-9876.html"
-    },
-    {
-      "title": "C'est pas du luxe!",
-      "discipline": "Pluridisciplinaire",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Avignon",
-      "department": "Vaucluse",
-      "region": "Provence-Alpes-Côte d'Azur",
-      "url": "https://www.cestpasduluxe.fr"
     },
     {
       "title": "Cadences",
@@ -1471,6 +1480,15 @@
       "url": "https://www.kdiffusion.com"
     },
     {
+      "title": "Ciném’action - Rencontre avec les réalisateurs",
+      "discipline": "Cinéma, audiovisuel",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Lure",
+      "department": "Haute-Saône",
+      "region": "Bourgogne-Franche-Comté",
+      "url": "http://cinemaction.eklablog.fr/13e-rencontre-p1250948"
+    },
+    {
       "title": "Cinética",
       "discipline": "Cinéma, audiovisuel",
       "period": "Après-saison (6 septembre - 31 décembre)",
@@ -1741,6 +1759,15 @@
       "url": "https://www.courant3d.org"
     },
     {
+      "title": "Cours en Betton - Festival du film de l'Ouest",
+      "discipline": "Cinéma, audiovisuel",
+      "period": null,
+      "address_city": "Rennes",
+      "department": "Ille-et-Vilaine",
+      "region": "Bretagne",
+      "url": "https://www.courtsenbetton.com/"
+    },
+    {
       "title": "Court c'est court",
       "discipline": "Cinéma, audiovisuel",
       "period": "Après-saison (6 septembre - 31 décembre)",
@@ -1858,6 +1885,15 @@
       "url": "https://www.dunpayslautre.org"
     },
     {
+      "title": "D'un rire à l'autre",
+      "discipline": "Spectacle vivant",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Pierre-Bénite",
+      "department": "Métropole de Lyon",
+      "region": "Auvergne-Rhône-Alpes",
+      "url": "https://pierrebenitemdp.fr"
+    },
+    {
       "title": "Dangereuses Lectrices",
       "discipline": "Livre, littérature",
       "period": "Après-saison (6 septembre - 31 décembre)",
@@ -1946,15 +1982,6 @@
       "department": "Bouches-du-Rhône",
       "region": "Provence-Alpes-Côte d'Azur",
       "url": "https://www.facebook.com/associationparentheses"
-    },
-    {
-      "title": "Des livres émois",
-      "discipline": "Livre, littérature",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Marseille",
-      "department": "Bouches-du-Rhône",
-      "region": "Provence-Alpes-Côte d'Azur",
-      "url": "https://uscrm.fr"
     },
     {
       "title": "Des lyres d'hiver",
@@ -2236,6 +2263,15 @@
       "url": "https://www.facebook.com/festivalenimages/"
     },
     {
+      "title": "En ribambelle !",
+      "discipline": "Spectacle vivant",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Marseille",
+      "department": "Bouches-du-Rhône",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "url": "https://www.festivalenribambelle.com"
+    },
+    {
       "title": "Encore les Beaux Jours",
       "discipline": "Spectacle vivant",
       "period": "Après-saison (6 septembre - 31 décembre)",
@@ -2405,15 +2441,6 @@
       "department": "Isère",
       "region": "Auvergne-Rhône-Alpes",
       "url": "https://www.experimenta.fr/"
-    },
-    {
-      "title": "Explos film festival",
-      "discipline": "Cinéma, audiovisuel",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Ax-Les-Thermes",
-      "department": "Ariège",
-      "region": "Occitanie",
-      "url": "https://explos-festival.com/"
     },
     {
       "title": "Expo de ouf",
@@ -2704,15 +2731,6 @@
       "url": "https://www.festivalarabesques.fr/"
     },
     {
-      "title": "Festival Art Et Sciences – Facts",
-      "discipline": "Pluridisciplinaire",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Bordeaux",
-      "department": "Gironde",
-      "region": "Nouvelle-Aquitaine",
-      "url": "http://www.facts-bordeaux.fr/"
-    },
-    {
       "title": "Festival Automne musical en Vallespir",
       "discipline": "Musique",
       "period": "Après-saison (6 septembre - 31 décembre)",
@@ -2929,6 +2947,15 @@
       "url": "http://chamberet-festival-accordeon.net/"
     },
     {
+      "title": "Festival d'Ambronay",
+      "discipline": "Musique",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Ambronay",
+      "department": "Ain",
+      "region": "Auvergne-Rhône-Alpes",
+      "url": "https://www.ambronay.org"
+    },
+    {
       "title": "Festival d'Art Contemporain",
       "discipline": "Arts visuels, arts numériques",
       "period": "Après-saison (6 septembre - 31 décembre)",
@@ -3001,15 +3028,6 @@
       "url": "http://www.image-nature-montagne.com/"
     },
     {
-      "title": "Festival d'Impro Théâtrale",
-      "discipline": "Spectacle vivant",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Nancy",
-      "department": "Meurthe-et-Moselle",
-      "region": "Grand Est",
-      "url": "https://improfestival.com/"
-    },
-    {
       "title": "Festival d'orgue de Mougins",
       "discipline": "Musique",
       "period": "Après-saison (6 septembre - 31 décembre)",
@@ -3026,15 +3044,6 @@
       "department": "Haute-Garonne",
       "region": "Occitanie",
       "url": "https://jamescarles.com/festival-danses-et-continents-noirs/"
-    },
-    {
-      "title": "Festival Databit.Me",
-      "discipline": "Musique",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Arles",
-      "department": "Bouches-du-Rhône",
-      "region": "Provence-Alpes-Côte d'Azur",
-      "url": "https://www.databit.me"
     },
     {
       "title": "Festival de bande dessinée d'humour",
@@ -3107,15 +3116,6 @@
       "department": "Saône-et-Loire",
       "region": "Bourgogne-Franche-Comté",
       "url": "https://www.festivaleffervescence.fr"
-    },
-    {
-      "title": "Festival de contes",
-      "discipline": "Livre, littérature",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Prats-De-Mollo-la-Preste",
-      "department": "Pyrénées-Orientales",
-      "region": "Occitanie",
-      "url": "http://www.mairie-pratsdemollolapreste.com/evenements/festival-de-conte-sur-les-sentiers-de-la-lune/"
     },
     {
       "title": "Festival de danse Cannes - Côte d'Azur France",
@@ -3692,6 +3692,15 @@
       "department": "Corse-du-Sud",
       "region": "Corse",
       "url": "https://www.iffa.corsica/"
+    },
+    {
+      "title": "Festival du Film Italien de Villerupt",
+      "discipline": "Cinéma, audiovisuel",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Villerupt",
+      "department": "Meurthe-et-Moselle",
+      "region": "Grand Est",
+      "url": "https://festival-villerupt.com"
     },
     {
       "title": "Festival du film méditerranéen de Bastia - Arte Mar",
@@ -4324,15 +4333,6 @@
       "url": "https://www.fifp.fr"
     },
     {
-      "title": "Festival international Jean Rouch",
-      "discipline": "Cinéma, audiovisuel",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Paris",
-      "department": "Paris",
-      "region": "Île-de-France",
-      "url": "https://www.comitedufilmethnographique.com"
-    },
-    {
       "title": "Festival international Mosaïque Gipsy Bohême",
       "discipline": "Musique",
       "period": "après-saison (6 septembre - 31 décembre)",
@@ -4583,15 +4583,6 @@
       "department": "Calvados",
       "region": "Normandie",
       "url": "https://www.portenbessin-huppain.fr/festival-musique-sous-les-embruns/"
-    },
-    {
-      "title": "Festival médiéval de Sedan",
-      "discipline": "Spectacle vivant",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Sedan",
-      "department": "Ardennes",
-      "region": "Grand Est",
-      "url": "https://www.chateau-fort-sedan.fr/festival-medieval/"
     },
     {
       "title": "Festival Métropolisme",
@@ -4925,15 +4916,6 @@
       "department": "Manche",
       "region": "Normandie",
       "url": "https://www.via-aeterna.com/"
-    },
-    {
-      "title": "Festival VO-VF",
-      "discipline": "Livre, littérature",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Gif-sur-Yvette",
-      "department": "Essonne",
-      "region": "Île-de-France",
-      "url": "https://www.festivalvo-vf.com/"
     },
     {
       "title": "Festival Voix d'étoiles",
@@ -5575,15 +5557,6 @@
       "url": "http://horsjeuenjeu.blogspot.com/"
     },
     {
-      "title": "Hors les murs",
-      "discipline": "Spectacle vivant",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Reims",
-      "department": "Marne",
-      "region": "Grand Est",
-      "url": "https://www.laboratoire-choregraphique.fr/"
-    },
-    {
       "title": "Hura Tapairu",
       "discipline": "Spectacle vivant",
       "period": "Décembre",
@@ -5600,6 +5573,15 @@
       "department": "Ille-et-Vilaine",
       "region": "Bretagne",
       "url": "https://imfromrennes.com/"
+    },
+    {
+      "title": "Icares du cinéma",
+      "discipline": "Cinéma, audiovisuel",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Plateau-des-Petites-Roches",
+      "department": "Isère",
+      "region": "Auvergne-Rhône-Alpes",
+      "url": "https://www.coupe-icare.org/home.html"
     },
     {
       "title": "Icronos Festival international du Film d'archéologie de Bordeaux",
@@ -5762,15 +5744,6 @@
       "department": "Hérault",
       "region": "Occitanie",
       "url": "https://ladomitienne.com"
-    },
-    {
-      "title": "Iso photo festival",
-      "discipline": "Arts visuels, arts numériques",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Vendémian",
-      "department": "Hérault",
-      "region": "Occitanie",
-      "url": "https://iso-photo.fr/"
     },
     {
       "title": "Issoudun reggae temple",
@@ -6455,6 +6428,15 @@
       "department": "Nord",
       "region": "Hauts-de-France",
       "url": "https://www.labonneaventurefestival.com/"
+    },
+    {
+      "title": "La Charrette aux Merveilles",
+      "discipline": "Spectacle vivant",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Morlaix Communauté",
+      "department": "Finistère",
+      "region": "Bretagne",
+      "url": "http://charretteauxmerveilles.over-blog.com/"
     },
     {
       "title": "La cinémathèque junior en fête !",
@@ -7249,24 +7231,6 @@
       "url": "https://auboutduplongeoir.fr/agenda/les-bons-jours-au-bout-du-plongeoir/"
     },
     {
-      "title": "Les Bordées de Cancale",
-      "discipline": "Musique",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Cancale",
-      "department": "Ille-et-Vilaine",
-      "region": "Bretagne",
-      "url": "https://www.lesbordees.bzh"
-    },
-    {
-      "title": "Les Boréales",
-      "discipline": "Livre, littérature",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Caen",
-      "department": "Calvados",
-      "region": "Normandie",
-      "url": "https://www.lesboreales.com"
-    },
-    {
       "title": "Les Boënnales",
       "discipline": "Livre, littérature",
       "period": "Après-saison (6 septembre - 31 décembre)",
@@ -7420,6 +7384,15 @@
       "url": "https://www.lesenchanteurs.bzh"
     },
     {
+      "title": "Les Enfants du désordre",
+      "discipline": "Spectacle vivant",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Noisiel",
+      "department": "Seine-et-Marne",
+      "region": "Île-de-France",
+      "url": "https://lafermedubuisson.com"
+    },
+    {
       "title": "Les Enfants Lalala",
       "discipline": "Musique",
       "period": "Après-saison (6 septembre - 31 décembre)",
@@ -7427,15 +7400,6 @@
       "department": "Morbihan",
       "region": "Bretagne",
       "url": "https://timbrefm.fr"
-    },
-    {
-      "title": "Les Giboulées de la Marionnette",
-      "discipline": "Spectacle vivant",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Strasbourg",
-      "department": "Bas-Rhin",
-      "region": "Grand Est",
-      "url": "https://www.tjp-strasbourg.com"
     },
     {
       "title": "Les glotte-trotteurs",
@@ -7760,6 +7724,15 @@
       "department": "Savoie",
       "region": "Auvergne-Rhône-Alpes",
       "url": "http://festivallesnuitsdete.fr"
+    },
+    {
+      "title": "Les nuits des bibliothèques",
+      "discipline": "Livre, littérature",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Lille",
+      "department": "Nord",
+      "region": "Hauts-de-France",
+      "url": "https://asuivre.lillemetropole.fr/"
     },
     {
       "title": "Les Nuits du Blues",
@@ -8300,15 +8273,6 @@
       "department": "Nord",
       "region": "Hauts-de-France",
       "url": "https://www.escalesdeslettres.com"
-    },
-    {
-      "title": "Lille VJ Fest",
-      "discipline": "Arts visuels, arts numériques",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Lille",
-      "department": "Nord",
-      "region": "Hauts-de-France",
-      "url": "http://www.machinesauvage.com/lillevjfest/"
     },
     {
       "title": "Lire c'est du Délice !",
@@ -8869,15 +8833,6 @@
       "url": "https://musiqueauxmirabelles.fr/"
     },
     {
-      "title": "Musique en cité(s)",
-      "discipline": "Musique",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Marseille",
-      "department": "Bouches-du-Rhône",
-      "region": "Provence-Alpes-Côte d'Azur",
-      "url": "https://desequilibres.fr"
-    },
-    {
       "title": "Musique et art baroque",
       "discipline": "Musique",
       "period": "Après-saison (6 septembre - 31 décembre)",
@@ -8984,15 +8939,6 @@
       "department": "Hauts-de-Seine",
       "region": "Île-de-France",
       "url": "https://nanterresurscene.parisnanterre.fr/"
-    },
-    {
-      "title": "Natala",
-      "discipline": "Musique",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Colmar",
-      "department": "Haut-Rhin",
-      "region": "Grand Est",
-      "url": "https://www.hiero.fr"
     },
     {
       "title": "Nature Nomade",
@@ -9173,15 +9119,6 @@
       "department": "Isère",
       "region": "Auvergne-Rhône-Alpes",
       "url": "https://auvergnerhonealpes-livre-lecture.org/annuaires/manifestations/550"
-    },
-    {
-      "title": "Off en Salle du Festival Mondial des Théâtres de Marionnettes",
-      "discipline": "Spectacle vivant",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Charleville-Mézières",
-      "department": "Ardennes",
-      "region": "Grand Est",
-      "url": "https://www.off-marionnette.com"
     },
     {
       "title": "Off-Courts Trouville",
@@ -9436,6 +9373,15 @@
       "url": "http://agenda-festivals.com/2018-le-petit-bulletin-35344.html"
     },
     {
+      "title": "Petit salon du livre jeunesse",
+      "discipline": "Livre, littérature",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Condat-lès-Montboissier",
+      "department": "Puy-de-Dôme",
+      "region": "Auvergne-Rhône-Alpes",
+      "url": "http://www.ecolesaintgermainlherm.fr/article-petit-salon-du-livre-de-condat-les-montboissier-77994528.html"
+    },
+    {
       "title": "Photo Montier",
       "discipline": "Arts visuels, arts numériques",
       "period": "Après-saison (6 septembre - 31 décembre)",
@@ -9580,6 +9526,15 @@
       "url": "https://poitiersfilmfestival.com/"
     },
     {
+      "title": "Polar en Bauges",
+      "discipline": "Livre, littérature",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Aillon-le-Jeune",
+      "department": "Savoie",
+      "region": "Auvergne-Rhône-Alpes",
+      "url": "http://polarenbauges.over-blog.com/"
+    },
+    {
       "title": "Polar en Cabanes",
       "discipline": "Livre, littérature",
       "period": "Après-saison (6 septembre - 31 décembre)",
@@ -9641,6 +9596,15 @@
       "department": "Loire-Atlantique",
       "region": "Pays de la Loire",
       "url": "https://www.mire-exp.org/"
+    },
+    {
+      "title": "Préambulations",
+      "discipline": "Spectacle vivant",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Bagneux",
+      "department": "Hauts-de-Seine",
+      "region": "Île-de-France",
+      "url": "https://www.lepluspetitcirquedumonde.fr"
     },
     {
       "title": "Pucelle",
@@ -10237,6 +10201,15 @@
       "url": "https://lechateaucoquelle.fr"
     },
     {
+      "title": "Résidence Nomade",
+      "discipline": "Spectacle vivant",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Bergerac",
+      "department": "Dordogne",
+      "region": "Nouvelle-Aquitaine",
+      "url": "http://theatrelagargouille.com"
+    },
+    {
       "title": "Rétrospective des festivals de cannes",
       "discipline": "Cinéma, audiovisuel",
       "period": "Après-saison (6 septembre - 31 décembre)",
@@ -10343,15 +10316,6 @@
       "department": "Puy-de-Dôme",
       "region": "Auvergne-Rhône-Alpes",
       "url": "https://auvergnerhonealpes-livre-lecture.org/annuaires/manifestations/2048"
-    },
-    {
-      "title": "Salon du livre autour du Mémorial de l'Otan",
-      "discipline": "Livre, littérature",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Bonningues-lès-Calais",
-      "department": "Pas-de-Calais",
-      "region": "Hauts-de-France",
-      "url": "http://www.nato-memorial.eu/"
     },
     {
       "title": "Salon du livre d'Hermillon",
@@ -10822,6 +10786,15 @@
       "url": "https://thebegood.fr/"
     },
     {
+      "title": "SPOT - Temps fort dédié à la jeune création chorégraphique",
+      "discipline": "Spectacle vivant",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Tours",
+      "department": "Indre-et-Loire",
+      "region": "Centre-Val de Loire",
+      "url": "https://www.ccntours.com"
+    },
+    {
       "title": "Stomping",
       "discipline": "Musique",
       "period": "Après-saison (6 septembre - 31 décembre)",
@@ -10984,15 +10957,6 @@
       "url": "https://www.embarcadere-montceau.fr"
     },
     {
-      "title": "Tartine festival",
-      "discipline": "Musique",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Grand-Aigueblanche",
-      "department": "Savoie",
-      "region": "Auvergne-Rhône-Alpes",
-      "url": "http://www.tartine-festival.com/"
-    },
-    {
       "title": "Teenage Kicks",
       "discipline": "Arts visuels, arts numériques",
       "period": "Après-saison (6 septembre - 31 décembre)",
@@ -11092,6 +11056,15 @@
       "url": "http://www.spectaclevivanta4.fr/"
     },
     {
+      "title": "Tintamarre",
+      "discipline": "Musique",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Vichy",
+      "department": "Allier",
+      "region": "Auvergne-Rhône-Alpes",
+      "url": "http://www.musiquesvivantes.com/"
+    },
+    {
       "title": "Tiot Loupiot",
       "discipline": "Spectacle vivant",
       "period": "Après-saison (6 septembre - 31 décembre)",
@@ -11099,24 +11072,6 @@
       "department": "Pas-de-Calais",
       "region": "Hauts-de-France",
       "url": "https://www.festival-tiotloupiot.com"
-    },
-    {
-      "title": "Toc Tok Toq",
-      "discipline": "Spectacle vivant",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Vivonne",
-      "department": "Vienne",
-      "region": "Nouvelle-Aquitaine",
-      "url": "http://www.larbrepotager.com"
-    },
-    {
-      "title": "Tomahawk",
-      "discipline": "Musique",
-      "period": "Après-saison (6 septembre - 31 décembre)",
-      "address_city": "Querrien",
-      "department": "Finistère",
-      "region": "Bretagne",
-      "url": "https://collectif-tomahawk.fr/"
     },
     {
       "title": "Top in Humour",
@@ -11207,6 +11162,15 @@
       "department": "Pas-de-Calais",
       "region": "Hauts-de-France",
       "url": "https://droitdecite.com/"
+    },
+    {
+      "title": "Tout'Ouïe",
+      "discipline": "Musique",
+      "period": "Après-saison (6 septembre - 31 décembre)",
+      "address_city": "Noisiel",
+      "department": "Seine-et-Marne",
+      "region": "Île-de-France",
+      "url": "https://lafermedubuisson.com"
     },
     {
       "title": "Toutifesti",
